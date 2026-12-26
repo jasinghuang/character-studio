@@ -83,7 +83,7 @@ test('所有预设情绪在闭眼时不再要求睁眼，眨眼与明确视线�
     assert.match(text,/Both eyes are gently closed/);
     assert.doesNotMatch(text,/bright eyes|sparkling eyes|wide eyes|dilated pupils|one eye closed|angry glare|icy stare|attentive eyes|sharp gaze|lowered gaze|gaze slightly averted|unfocused eyes|drooping eyelids|half-closed eyes|half-lidded eyes|eyes crinkled|iris variation/,emotion);
   }
-  const wink=build({...schema.defaults,emotion:'眨眼',gaze:'看向画面右侧',portraitAngle:'四分之三（左）'});
+  const wink=build({...schema.defaults,emotion:'眨眼',gaze:'看向画面右侧',portraitAngle:'左侧 3/4'});
   for(const pattern of [/playful wink, one eye closed/,/right edge of the image/,/head turned slightly to the left/,/only to the open eye/])assert.match(wink,pattern);
   const shy=build({...schema.defaults,emotion:'害羞微笑',gaze:'看向镜头'});
   assert.match(shy,/toward the camera/);assert.doesNotMatch(shy,/lowered gaze/);
@@ -134,7 +134,7 @@ test('自定义外形仍被对象范围约束，肤质不再传播到左侧服�
   assert.match(right,/Water creates localized specular reflections/);
 });
 
-test('16 个核心预设情绪及丰满体型正确编译，闭眼时自动裁剪眼部槽位且无双句号',async()=>{
+test('16 个核心预设情绪及曲线体型正确编译，闭眼时自动裁剪眼部槽位且无双句号',async()=>{
   const {schema,build}=await setup();
   const emotions=schema.sections.flatMap(s=>s.fields).find(f=>f.key==='emotion').options;
   assert.equal(emotions.length,16);
@@ -147,10 +147,14 @@ test('16 个核心预设情绪及丰满体型正确编译，闭眼时自动裁�
     const exprClosed=closed.match(/Expression: ([^\n]+?) Gaze:/)?.[1]||'';
     assert.doesNotMatch(exprClosed,/\b(eyes?|eyelids?|sclera|iris|pupils?|wink|gaze|glare|stare)\b/i,`${emotion} 闭眼时泄露眼部描述: ${exprClosed}`);
   }
-  const curvy=build({...schema.defaults,bodyType:'丰满'});
+  const curvy=build({...schema.defaults,bodyType:'曲线'});
   assert.match(curvy,/curvy hourglass figure with a full bust, defined narrow waist and softly rounded hips/);
+  const legacyFull=build({...schema.defaults,bodyType:'丰满'});
+  assert.match(legacyFull,/curvy hourglass figure with a full bust, defined narrow waist and softly rounded hips/);
   const legacyAthletic=build({...schema.defaults,bodyType:'结实'});
   assert.match(legacyAthletic,/athletic toned build/);
+  assert.match(build({...schema.defaults,portraitAngle:'右侧 3/4'}),/turned slightly to the right/);
+  assert.match(build({...schema.defaults,portraitAngle:'四分之三（右）'}),/turned slightly to the right/);
 });
 
 test('表情强度三档互斥，旧草稿与非法枚举回退到自然，自定义情绪完整覆盖强度',async()=>{

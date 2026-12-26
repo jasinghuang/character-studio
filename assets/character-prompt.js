@@ -4,7 +4,7 @@
   const E = g.PromptEngine;
   const phrase = {
     '身高|矮': 'short stature', '身高|平均': 'average height', '身高|高': 'tall',
-    '体型|纤瘦': 'skinny', '体型|苗条': 'slim build', '体型|普通': 'average build', '体型|丰满': 'curvy hourglass figure with a full bust, defined narrow waist and softly rounded hips', '体型|结实': 'athletic toned build', '体型|肌肉': 'muscular build', '体型|微胖': 'chubby build',
+    '体型|纤瘦': 'skinny', '体型|苗条': 'slim build', '体型|普通': 'average build', '体型|曲线': 'curvy hourglass figure with a full bust, defined narrow waist and softly rounded hips', '体型|丰满': 'curvy hourglass figure with a full bust, defined narrow waist and softly rounded hips', '体型|结实': 'athletic toned build', '体型|肌肉': 'muscular build', '体型|微胖': 'chubby build',
     '肤色|白皙': 'fair skin', '肤色|浅色': 'light skin', '肤色|自然': 'medium skin tone', '肤色|小麦色': 'tan skin', '肤色|深色': 'dark skin',
     '头发颜色|黑色': 'black hair', '头发颜色|深棕': 'brown hair', '头发颜色|金色': 'blonde hair', '头发颜色|红色': 'red hair', '头发颜色|银灰': 'silver-gray hair', '头发颜色|白色': 'white hair',
     // CC4:发型预设(cascade 子项)→ 英文;自定义输入走 get() 兜底原样透传
@@ -18,7 +18,7 @@
     '照片风格|游戏角色': 'High-end AAA video game character art style — realtime game engine render quality, detailed stylized-realistic shading.',
     '照片风格|动画电影': 'Anime illustration style — clean line art, cel shading, consistent 2D anime character design.',
     '照片风格|3D 渲染': 'Cinematic 3D rendered character — physically based rendering, soft global illumination, polished CG quality.',
-    '上半身角度|正面': 'front view facing straight toward the camera', '上半身角度|四分之三（右）': 'three-quarter view with the head turned slightly to the right', '上半身角度|四分之三（左）': 'three-quarter view with the head turned slightly to the left',
+    '上半身角度|正面': 'front view facing straight toward the camera', '上半身角度|右侧 3/4': 'three-quarter view with the head turned slightly to the right', '上半身角度|左侧 3/4': 'three-quarter view with the head turned slightly to the left', '上半身角度|四分之三（右）': 'three-quarter view with the head turned slightly to the right', '上半身角度|四分之三（左）': 'three-quarter view with the head turned slightly to the left',
   };
   const fixed = {
     opening: 'Professional character reference sheet, three views arranged side by side, each occupying one third of the frame width, 16:9 aspect ratio. Very light neutral-grey seamless backdrop, approximately #EDEDED — bright, near-white pale grey, not medium grey or dark grey. Keep the backdrop evenly lit and consistent in tone, with only faint soft contact shadows at the feet. All three views share this one single continuous backdrop — no divider lines, no borders, no gaps, no frames, no separators between the views; the backdrop flows seamlessly across the entire image as one unbroken space.',

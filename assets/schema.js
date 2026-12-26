@@ -18,7 +18,7 @@
             type: 'choice',
             key: 'bodyType',
             label: '体型',
-            options: ['纤瘦', '苗条', '普通', '丰满', '肌肉', '微胖'],
+            options: ['纤瘦', '苗条', '普通', '曲线', '肌肉', '微胖'],
             allowRefDefault: true
           },
           {
@@ -93,7 +93,7 @@
             type: 'choice',
             key: 'portraitAngle',
             label: '胸像角度',
-            options: ['四分之三（左）', '正面', '四分之三（右）']
+            options: ['左侧 3/4', '正面', '右侧 3/4']
           },
           {
             type: 'textarea',
