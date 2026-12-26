@@ -27,3 +27,7 @@ All 78 option thumbnails across the 3 tabs use sliced WebP assets (`240×210` fo
 - **Bust Angle (`胸像角度`, 3)**: Faceless matte sculptural head-and-shoulders bust in 3/4 left, front, and 3/4 right orientations.
 
 2026-12-26: All 78 photographic WebP thumbnails (`assets/thumbs/*.webp`, ~350 KB total) sliced from finalized studio contact sheets and wired across all 3 tabs; legacy placeholder SVGs removed from `assets/app.js`. Note for future Seedream sheet runs: write structured Chinese editorial descriptions with positive facial bone structure cues instead of English negative lists (`NO Western...`), which Seedream can reverse-activate.
+
+## Prompt compilation pitfalls (2026-12-26)
+
+- **Non-photographic visual styles (`3D 渲染` / `动画电影` / `游戏角色` / custom non-photo styles)**: When a real-person photo is attached as reference, locking `PORTRAIT IDENTITY` to `"same face, same facial structure ... natural facial asymmetry"` or leaking camera terms (`front-view photograph`, `candid portrait`) overrides the `STYLE:` block and pulls image-to-image models back into photorealism. Always branch `SUBJECT MAP`, `STYLE`, `LIGHTING`, `LEFT VIEW`, `PORTRAIT IDENTITY`, and `CROSS-VIEW CONSISTENCY` on `isPhotoStyle`, instructing the model to translate the reference person into the target medium across all three views while keeping recognizable likeness, and avoid putting positive camera/skin tokens like `real photograph` or `pores` inside non-photo style prompts.

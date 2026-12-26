@@ -15,15 +15,16 @@
     '外衣|衬衫长裤': 'a dress shirt and trousers', '外衣|西装套装': 'a tailored suit', '外衣|风衣': 'a trench coat', '外衣|连衣裙': 'a dress', '外衣|旗袍': 'a qipao', '外衣|羽绒服': 'a down jacket',
     '照片风格|逼真真人': 'This is a real photograph shot on a professional camera — natural photographic color, believable anatomy and material response, with detail appropriate to each view. Not a 3D render, not CGI, not a video game character model, not digital art, not an illustration.',
     '照片风格|超写实': 'High-resolution hyperrealistic photography — precise tonal transitions and material separation, with detail limited by each view\'s scale. Not a 3D render, not CGI, not digital art.',
-    '照片风格|游戏角色': 'High-end AAA video game character art style — realtime game engine render quality, detailed stylized-realistic shading.',
-    '照片风格|动画电影': 'Anime illustration style — clean line art, cel shading, consistent 2D anime character design.',
-    '照片风格|3D 渲染': 'Cinematic 3D rendered character — physically based rendering, soft global illumination, polished CG quality.',
+    '照片风格|游戏角色': 'High-end AAA video game character render in Unreal Engine 5 — finely sculpted stylized-realistic 3D game-engine face and anatomy, game-ready PBR fabric, hair cards and subtle rim-lit studio shading. Translate the attached reference person, hair and outfit fully into a AAA video game character model across all three views. Pure game-engine 3D CG render — avoid photographic realism or live-action camera aesthetics.',
+    '照片风格|动画电影': '2D Japanese animated feature-film character design sheet — clean hand-drawn dark ink line art, flat color fills with crisp cel-shaded shadows, stylized 2D anime facial proportions and graphic hair shapes. Translate the attached reference person, hair and outfit fully into 2D anime illustration across all three views. Pure 2D cel-shaded anime art — avoid photographic realism, 3D CGI, or live-action camera aesthetics.',
+    '照片风格|3D 渲染': 'Stylized 3D animated feature-film character render (modern Pixar / Disney / high-end Blender CG aesthetic) — smooth sculpted 3D facial geometry, slightly enlarged glossy expressive 3D eyes, smooth stylized subsurface-scattering skin, sculpted stylized hair strands, and soft global illumination over 3D-modeled garments. Translate the attached reference person, hair and outfit fully into a stylized 3D CG character across all three views. Pure 3D CG render — avoid photographic realism or live-action camera aesthetics.',
     '上半身角度|正面': 'front view facing straight toward the camera', '上半身角度|右侧 3/4': 'three-quarter view with the head turned slightly to the right', '上半身角度|左侧 3/4': 'three-quarter view with the head turned slightly to the left', '上半身角度|四分之三（右）': 'three-quarter view with the head turned slightly to the right', '上半身角度|四分之三（左）': 'three-quarter view with the head turned slightly to the left',
   };
   const fixed = {
     opening: 'Professional character reference sheet, three views arranged side by side, each occupying one third of the frame width, 16:9 aspect ratio. Very light neutral-grey seamless backdrop, approximately #EDEDED — bright, near-white pale grey, not medium grey or dark grey. Keep the backdrop evenly lit and consistent in tone, with only faint soft contact shadows at the feet. All three views share this one single continuous backdrop — no divider lines, no borders, no gaps, no frames, no separators between the views; the backdrop flows seamlessly across the entire image as one unbroken space.',
-    subjects: 'SUBJECT MAP: The three sections depict different objects: LEFT is a clothing-only front display on an invisible support; CENTER is the reference person seen full-length from behind, including the back of the head and both human hands; RIGHT is a chest-up portrait of the reference person, preserving the facial features. The reference face belongs ONLY in RIGHT. Reference hair belongs ONLY in CENTER and RIGHT. Skin, gaze and expression instructions never add a visible person to LEFT. These section-specific subjects take precedence over appearance consistency.',
-    left: 'LEFT VIEW: clothing-only, front-facing, complete outfit display with natural worn volume and drape, supported invisibly. Display the garments from neckline to hems, including footwear if part of the outfit. Sleeves hang naturally at the sides and end in empty, hollow cuffs, with no hands or fingers emerging. Show only clothing: no human head, face, hair, neck, hands, fingers, exposed skin, visible body or visible mannequin parts anywhere in this section. The neckline, cuffs and uncovered gaps reveal the same backdrop; no flesh, stumps or cut surfaces. This is a garment product display, not a front-view photograph of the person.',
+    subjectsPhoto: 'SUBJECT MAP: The three sections depict different objects: LEFT is a clothing-only front display on an invisible support; CENTER is the reference person seen full-length from behind, including the back of the head and both human hands; RIGHT is a chest-up portrait of the reference person, preserving the facial features. The reference face belongs ONLY in RIGHT. Reference hair belongs ONLY in CENTER and RIGHT. Skin, gaze and expression instructions never add a visible person to LEFT. These section-specific subjects take precedence over appearance consistency.',
+    subjectsStylized: 'SUBJECT MAP: The three sections depict different objects rendered in the selected visual style: LEFT is a clothing-only front display on an invisible support; CENTER is the reference person translated into the chosen visual medium, seen full-length from behind, including the back of the head and both human hands; RIGHT is a chest-up portrait of the reference person translated into the chosen visual medium with recognizable likeness. The reference face belongs ONLY in RIGHT. Reference hair belongs ONLY in CENTER and RIGHT. Gaze and expression instructions never add a visible person to LEFT. These section-specific subjects take precedence over appearance consistency.',
+    leftBase: 'LEFT VIEW: clothing-only, front-facing, complete outfit display with natural worn volume and drape, supported invisibly. Display the garments from neckline to hems, including footwear if part of the outfit. Sleeves hang naturally at the sides and end in empty, hollow cuffs, with no hands or fingers emerging. Show only clothing: no human head, face, hair, neck, hands, fingers, exposed skin, visible body or visible mannequin parts anywhere in this section. The neckline, cuffs and uncovered gaps reveal the same backdrop; no flesh, stumps or cut surfaces.',
     center: 'CENTER VIEW: the reference person, full body, back view, standing upright naturally in the selected outfit. Keep the entire back of the head and the hairstyle visible from behind; no face visible. Both arms hang naturally at the sides, with both human hands visible below the sleeve cuffs, relaxed with fingers gently curled inward. Keep both hands within the frame, outside pockets and clear of the torso; do not remove the hands or apply the invisible-support effect here.',
     noText: 'Absolutely no text, no labels, no captions, no watermarks, no letters, no numbers, no logos anywhere in the image. Visual panels only.',
   };
@@ -69,7 +70,7 @@
     },
     '自然': {
       prefix: '',
-      guide: 'Keep facial muscle engagement natural and believable for a candid portrait.',
+      guide: 'Keep facial muscle engagement natural and believable for this portrait.',
     },
     '明显': {
       prefix: 'pronounced ',
@@ -500,8 +501,15 @@
     };
   }
 
-  function resolveSkin(v, photoStyle) {
-    if (!['逼真真人', '超写实'].includes(photoStyle)) return null;
+  function resolveStyle(photoStyle, isPhotoStyle) {
+    if (has(phrase, '照片风格|' + photoStyle)) return phrase['照片风格|' + photoStyle];
+    const custom = E.text(photoStyle).replace(/[.。]+$/, '');
+    if (isPhotoStyle) return custom;
+    return custom + '. Translate the attached reference person, hair and outfit fully into this visual style across all three views rather than keeping photographic realism.';
+  }
+
+  function resolveSkin(v, isPhotoStyle) {
+    if (!isPhotoStyle) return null;
     const state = skinStates[has(skinStates, v.skinState) ? v.skinState : '自然半哑光'];
     const detail = skinDetails[has(skinDetails, v.skinDetail) ? v.skinDetail : '自然'];
     return {
@@ -534,17 +542,26 @@
     const character = description.length
       ? 'CHARACTER: ' + description.join(', ') + '. Apply clothing choices to all sections, body proportions only to the person in CENTER and garment fit in LEFT, hair choices only to CENTER and RIGHT, and eye color only to RIGHT. Unspecified visible attributes follow the reference within each section\'s subject definition.'
       : 'REFERENCE SCOPE: Use the reference outfit for all sections, reference body proportions for the person in CENTER and garment fit in LEFT, and reference hairstyle for CENTER and RIGHT. Preserve the reference face only in RIGHT; do not turn LEFT into another image of the person.';
-    const portraitIdentity = 'PORTRAIT IDENTITY: In RIGHT, gender and facial features must exactly match the attached reference image — same gender, same face, same facial structure. Retain the reference subject\'s age and natural facial asymmetry.';
     const photoStyle = same(v.photoStyle) ? '逼真真人' : E.text(v.photoStyle);
-    const skin = resolveSkin(v, photoStyle);
-    const lighting = skin
+    const isPhotoStyle = ['逼真真人', '超写实'].includes(photoStyle);
+    // Non-photographic styles must translate the reference person into the target medium; locking raw facial structure forces image-to-image models back into photorealism.
+    const portraitIdentity = isPhotoStyle
+      ? 'PORTRAIT IDENTITY: In RIGHT, gender and facial features must exactly match the attached reference image — same gender, same face, same facial structure. Retain the reference subject\'s age and natural facial asymmetry.'
+      : 'PORTRAIT IDENTITY: In RIGHT, translate the attached reference person into the selected visual style while preserving their gender, hairstyle and recognizable facial likeness — adapt facial proportions, eyes, skin and shading fully to the chosen visual medium instead of copying photographic realism.';
+    const skin = resolveSkin(v, isPhotoStyle);
+    const lighting = isPhotoStyle
       ? 'LIGHTING: One large soft studio key light from camera-left, with gentle fill preserving facial structure on the shadow side. Smooth tonal transitions follow the forehead, nose and cheekbones. Keep this lighting setup consistent across all views, with the pale-grey background evenly lit separately; skin highlights follow the chosen surface state.'
-      : 'LIGHTING: Consistent soft studio illumination across all views, appropriate to the selected visual style.';
-    // 先解析状态，再按视图编译；真人区域纹理只进入右侧胸像。
-    const parts = [fixed.opening, fixed.subjects, 'STYLE: ' + get('照片风格', photoStyle), character, lighting];
+      : 'LIGHTING: Consistent soft studio illumination across LEFT, CENTER and RIGHT, using shading, highlights and material response native to the selected visual style.';
+    const leftView = fixed.leftBase + (isPhotoStyle
+      ? ' This is a garment product display, not a front-view photograph of the person.'
+      : ' This is a stylized garment display rendered in the exact same visual medium as CENTER and RIGHT, not a front-view depiction of the person.');
+    const consistency = 'CROSS-VIEW CONSISTENCY: Match garment design, color, fabric and fit across all sections. Match hairstyle between CENTER and RIGHT. Identity continuity applies only to the person in CENTER and RIGHT. Preserve the distinct subjects: clothing-only LEFT without head or hands, full person from behind in CENTER with head and hands, facial portrait in RIGHT.'
+      + (isPhotoStyle ? '' : ' Keep the exact same rendering medium, stylization level and shading treatment consistent across LEFT, CENTER and RIGHT.');
+    // Resolve skin state first, then compile per view so photographic skin texture only enters RIGHT.
+    const parts = [fixed.opening, isPhotoStyle ? fixed.subjectsPhoto : fixed.subjectsStylized, 'STYLE: ' + resolveStyle(photoStyle, isPhotoStyle), character, lighting];
     if (!E.omitted(v.etc)) parts.push(E.text(v.etc));
     if (skin) parts.push(skin.state);
-    parts.push(fixed.left, fixed.center + (skin ? ' ' + skin.fullBody : ''));
+    parts.push(leftView, fixed.center + (skin ? ' ' + skin.fullBody : ''));
     parts.push([
       'RIGHT VIEW: one tight chest-up portrait, ' + angle + ', the bottom edge of the frame cuts at mid-chest level — only the head, shoulders and upper chest are visible, the face fills most of its section, face in sharp focus. Do not show the waist, stomach, or lower torso. Fitted inside its own one-third section at the same width and scale proportion as the two full-body views — it must not spread wider than the other views.',
       portraitIdentity,
@@ -552,7 +569,7 @@
       skin ? skin.portrait : '', skin ? performance.eyeDetail : '',
       'This portrait is the only place the face appears on this sheet.',
     ].filter(Boolean).join(' '));
-    parts.push('CROSS-VIEW CONSISTENCY: Match garment design, color, fabric and fit across all sections. Match hairstyle between CENTER and RIGHT. Identity continuity applies only to the person in CENTER and RIGHT. Preserve the distinct subjects: clothing-only LEFT without head or hands, full person from behind in CENTER with head and hands, facial portrait in RIGHT.');
+    parts.push(consistency);
     if (skin) parts.push(skin.continuity);
     parts.push(fixed.noText);
     return parts.join('\n\n');

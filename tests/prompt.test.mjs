@@ -64,13 +64,24 @@ test('四种皮肤状态互斥，细节强度独立于状态，旧参数和非�
   assert.match(fine,/vellus hairs/);
 });
 
-test('非摄影风格不叠加真人肤质，隐藏的皮肤选项不影响输出',async()=>{
+test('非摄影风格不叠加真人肤质，隐藏的皮肤选项不影响输出，且不泄漏摄影措辞',async()=>{
   const {schema,build}=await setup();
   for(const photoStyle of ['游戏角色','动画电影','3D 渲染','纸感水彩插画']){
     const base=build({...schema.defaults,photoStyle});
     assert.equal(base,build({...schema.defaults,photoStyle,skinState:'雨后湿润',skinDetail:'精细'}));
-    assert.doesNotMatch(base,/SKIN STATE:|PORTRAIT SKIN:|SKIN CONSISTENCY:|pores|vellus|iris variation|real photograph/);
+    assert.doesNotMatch(base,/SKIN STATE:|PORTRAIT SKIN:|SKIN CONSISTENCY:|pores|vellus|iris variation|real photograph|candid portrait|front-view photograph|natural facial asymmetry/);
+    assert.match(base,/Translate the attached reference person, hair and outfit fully into/);
+    assert.match(base,/Keep the exact same rendering medium, stylization level and shading treatment consistent across LEFT, CENTER and RIGHT/);
   }
+  const render3d=build({...schema.defaults,photoStyle:'3D 渲染'});
+  assert.match(render3d,/Stylized 3D animated feature-film character render/);
+  assert.match(render3d,/Pure 3D CG render/);
+  const anime=build({...schema.defaults,photoStyle:'动画电影'});
+  assert.match(anime,/2D Japanese animated feature-film character design sheet/);
+  assert.match(anime,/cel-shaded/);
+  const game=build({...schema.defaults,photoStyle:'游戏角色'});
+  assert.match(game,/Unreal Engine 5/);
+  assert.match(game,/Pure game-engine 3D CG render/);
   assert.match(build({...schema.defaults,photoStyle:'超写实'}),/PORTRAIT SKIN:/);
 });
 
@@ -114,7 +125,12 @@ test('三块对象在所有风格中保持独立，左侧无头无手，中间�
     assert.match(center,/both human hands visible below the sleeve cuffs/);
     assert.match(center,/Keep both hands within the frame, outside pockets/);
     assert.match(right,/PORTRAIT IDENTITY: In RIGHT/);
-    assert.match(right,/same face, same facial structure/);
+    if(['逼真真人','超写实'].includes(photoStyle)){
+      assert.match(right,/same face, same facial structure/);
+    }else{
+      assert.match(right,/translate the attached reference person into the selected visual style/);
+      assert.doesNotMatch(right,/same face, same facial structure|natural facial asymmetry/);
+    }
     assert.ok(text.indexOf('SUBJECT MAP:')<text.indexOf('REFERENCE SCOPE:'));
     assert.doesNotMatch(text,/Identical character, hair, and outfit across all views|same standing pose|CHARACTER: exactly match/);
   }
