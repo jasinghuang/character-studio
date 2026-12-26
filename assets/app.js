@@ -276,7 +276,7 @@
       outfit: ['hairStyle', 'hairColor', 'outfit', 'portraitAngle', 'eyeColor', 'etc'].some((k) => state[k] !== defaults[k]),
       emotion: ['emotion', 'emotionIntensity', 'gaze', 'emoNote'].some((k) => state[k] !== defaults[k])
     };
-    for (const [k, on] of Object.entries(changed)) $('dot-' + k).hidden = !on;
+    for (const [k, on] of Object.entries(changed)) $('dot-' + k).classList.toggle('is-active', on);
   }
 
   function renderSummary() {

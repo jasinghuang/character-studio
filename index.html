@@ -16,11 +16,11 @@
       document.documentElement.setAttribute('data-theme', theme === 'darkroom' ? 'darkroom' : 'atelier');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="assets/style.css?v=7">
   <script src="assets/prompt-engine.js?v=2" defer></script>
   <script src="assets/character-prompt.js?v=7" defer></script>
   <script src="assets/schema.js?v=6" defer></script>
-  <script src="assets/app.js?v=5" defer></script>
+  <script src="assets/app.js?v=6" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -50,9 +50,9 @@
   <main class="workbench">
     <section class="controls-pane" aria-label="角色设定">
       <div class="tabs-bar" role="tablist" aria-label="设定分类">
-        <button type="button" role="tab" class="tab-btn" data-tab="basics" aria-selected="true">基础外形 <span class="tab-dot" id="dot-basics" hidden></span></button>
-        <button type="button" role="tab" class="tab-btn" data-tab="outfit" aria-selected="false">发型与服装 <span class="tab-dot" id="dot-outfit" hidden></span></button>
-        <button type="button" role="tab" class="tab-btn" data-tab="emotion" aria-selected="false">表情与细节 <span class="tab-dot" id="dot-emotion" hidden></span></button>
+        <button type="button" role="tab" class="tab-btn" data-tab="basics" aria-selected="true">基础外形<span class="tab-dot" id="dot-basics" aria-hidden="true"></span></button>
+        <button type="button" role="tab" class="tab-btn" data-tab="outfit" aria-selected="false">发型与服装<span class="tab-dot" id="dot-outfit" aria-hidden="true"></span></button>
+        <button type="button" role="tab" class="tab-btn" data-tab="emotion" aria-selected="false">表情与细节<span class="tab-dot" id="dot-emotion" aria-hidden="true"></span></button>
       </div>
       <div class="pane-body" id="paneBody"></div>
     </section>
