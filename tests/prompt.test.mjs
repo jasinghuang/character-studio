@@ -76,8 +76,9 @@ test('非摄影风格不叠加真人肤质，隐藏的皮肤选项不影响输�
 
 test('所有预设情绪在闭眼时不再要求睁眼，眨眼与明确视线保持一致',async()=>{
   const {schema,build}=await setup();
-  const emotions=schema.sections.flatMap(s=>s.fields).find(f=>f.key==='emotion').groups.flatMap(g=>g[1]);
-  for(const emotion of emotions){
+  const emotions=schema.sections.flatMap(s=>s.fields).find(f=>f.key==='emotion').options;
+  const legacyEmotions=['眨眼','害羞微笑','腼腆微笑','羞愧','迷茫','慌乱','暴怒','震惊','惊恐','疲惫','困倦','叹气','开心','喜悦','兴奋','感动'];
+  for(const emotion of [...new Set([...emotions,...legacyEmotions])]){
     const text=build({...schema.defaults,emotion,gaze:'闭眼'});
     assert.match(text,/Both eyes are gently closed/);
     assert.doesNotMatch(text,/bright eyes|sparkling eyes|wide eyes|dilated pupils|one eye closed|angry glare|icy stare|attentive eyes|sharp gaze|lowered gaze|gaze slightly averted|unfocused eyes|drooping eyelids|half-closed eyes|half-lidded eyes|eyes crinkled|iris variation/,emotion);
@@ -131,4 +132,43 @@ test('自定义外形仍被对象范围约束，肤质不再传播到左侧服�
   assert.doesNotMatch(left,/Residual rain moisture|overall tone and broad surface reflectance|PORTRAIT SKIN:/);
   assert.match(center,/overall tone and broad surface reflectance only/);
   assert.match(right,/Water creates localized specular reflections/);
+});
+
+test('16 个核心预设情绪及丰满体型正确编译，闭眼时自动裁剪眼部槽位且无双句号',async()=>{
+  const {schema,build}=await setup();
+  const emotions=schema.sections.flatMap(s=>s.fields).find(f=>f.key==='emotion').options;
+  assert.equal(emotions.length,16);
+  for(const emotion of emotions){
+    const open=build({...schema.defaults,emotion});
+    const exprOpen=open.match(/Expression: ([^\n]+?) Gaze:/)?.[1]||'';
+    assert.match(exprOpen,/ — .+; .+; .+\./,`${emotion} 缺少四区结构化描述`);
+    assert.doesNotMatch(exprOpen,/\.\./,`${emotion} 存在多余双句号`);
+    const closed=build({...schema.defaults,emotion,gaze:'闭眼'});
+    const exprClosed=closed.match(/Expression: ([^\n]+?) Gaze:/)?.[1]||'';
+    assert.doesNotMatch(exprClosed,/\b(eyes?|eyelids?|sclera|iris|pupils?|wink|gaze|glare|stare)\b/i,`${emotion} 闭眼时泄露眼部描述: ${exprClosed}`);
+  }
+  const curvy=build({...schema.defaults,bodyType:'丰满'});
+  assert.match(curvy,/curvy hourglass figure with a full bust, defined narrow waist and softly rounded hips/);
+  const legacyAthletic=build({...schema.defaults,bodyType:'结实'});
+  assert.match(legacyAthletic,/athletic toned build/);
+});
+
+test('表情强度三档互斥，旧草稿与非法枚举回退到自然，自定义情绪完整覆盖强度',async()=>{
+  const {schema,build}=await setup();
+  const subtle=build({...schema.defaults,emotion:'好奇',emotionIntensity:'克制'});
+  const natural=build({...schema.defaults,emotion:'好奇',emotionIntensity:'自然'});
+  const strong=build({...schema.defaults,emotion:'好奇',emotionIntensity:'明显'});
+  assert.match(subtle,/Expression: restrained curious inquisitive expression/);
+  assert.match(subtle,/Keep the expression restrained and micro-scale/);
+  assert.match(natural,/Expression: curious inquisitive expression/);
+  assert.match(natural,/Keep facial muscle engagement natural/);
+  assert.match(strong,/Expression: pronounced curious inquisitive expression/);
+  assert.match(strong,/Let the facial tension and muscle engagement read clearly/);
+  const legacy={...schema.defaults,emotion:'好奇'};delete legacy.emotionIntensity;
+  assert.equal(build(legacy),natural);
+  assert.equal(build({...legacy,emotionIntensity:'invalid'}),natural);
+  const customA=build({...schema.defaults,emotion:'愤怒',emotionIntensity:'明显',emoNote:'平静地微微笑着'});
+  const customB=build({...schema.defaults,emotion:'平静',emotionIntensity:'克制',emoNote:'平静地微微笑着'});
+  assert.equal(customA,customB);
+  assert.doesNotMatch(customA,/Keep the expression restrained|Let the facial tension and muscle engagement|Keep facial muscle engagement natural/);
 });

@@ -4,7 +4,7 @@
   const E = g.PromptEngine;
   const phrase = {
     '身高|矮': 'short stature', '身高|平均': 'average height', '身高|高': 'tall',
-    '体型|纤瘦': 'skinny', '体型|苗条': 'slim build', '体型|普通': 'average build', '体型|结实': 'athletic toned build', '体型|肌肉': 'muscular build', '体型|微胖': 'chubby build',
+    '体型|纤瘦': 'skinny', '体型|苗条': 'slim build', '体型|普通': 'average build', '体型|丰满': 'curvy hourglass figure with a full bust, defined narrow waist and softly rounded hips', '体型|结实': 'athletic toned build', '体型|肌肉': 'muscular build', '体型|微胖': 'chubby build',
     '肤色|白皙': 'fair skin', '肤色|浅色': 'light skin', '肤色|自然': 'medium skin tone', '肤色|小麦色': 'tan skin', '肤色|深色': 'dark skin',
     '头发颜色|黑色': 'black hair', '头发颜色|深棕': 'brown hair', '头发颜色|金色': 'blonde hair', '头发颜色|红色': 'red hair', '头发颜色|银灰': 'silver-gray hair', '头发颜色|白色': 'white hair',
     // CC4:发型预设(cascade 子项)→ 英文;自定义输入走 get() 兜底原样透传
@@ -18,7 +18,6 @@
     '照片风格|游戏角色': 'High-end AAA video game character art style — realtime game engine render quality, detailed stylized-realistic shading.',
     '照片风格|动画电影': 'Anime illustration style — clean line art, cel shading, consistent 2D anime character design.',
     '照片风格|3D 渲染': 'Cinematic 3D rendered character — physically based rendering, soft global illumination, polished CG quality.',
-    '面部情绪|平静': 'calm neutral expression, mouth fully closed, relaxed lips', '面部情绪|淡淡微笑': 'soft gentle smile, lips closed', '面部情绪|灿烂笑容': 'bright smile with teeth clearly visible', '面部情绪|坏笑': 'confident smirk, one corner of the mouth raised', '面部情绪|大笑': 'laughing openly, eyes crinkled', '面部情绪|害羞微笑': 'shy bashful smile, slightly lowered gaze', '面部情绪|惊讶': 'surprised expression, raised eyebrows, slightly open mouth', '面部情绪|悲伤': 'sad downcast expression', '面部情绪|哭泣': 'crying, tears running down the cheeks', '面部情绪|愤怒': 'angry glare, furrowed brows', '面部情绪|严肃': 'serious composed expression', '面部情绪|自信': 'confident self-assured expression', '面部情绪|冰冷': 'cold icy stare, emotionless', '面部情绪|深情': 'deeply affectionate expression, tender attentive eyes', '面部情绪|温柔': 'affectionate loving gaze, soft eyes', '面部情绪|咧嘴笑': 'wide grin with teeth showing, cheerful', '面部情绪|腼腆微笑': 'bashful timid smile, gaze slightly averted', '面部情绪|俏皮': 'playful mischievous expression, one eyebrow raised', '面部情绪|眨眼': 'playful wink, one eye closed, slight smile', '面部情绪|开心': 'happy cheerful expression, bright eyes', '面部情绪|喜悦': 'joyful beaming expression, radiant smile', '面部情绪|兴奋': 'excited thrilled expression, wide sparkling eyes', '面部情绪|含泪': 'teary-eyed, glistening tears welling up, sorrowful', '面部情绪|忧郁': 'melancholy gloomy expression, downcast eyes', '面部情绪|暴怒': 'furious enraged expression, intense glare, flushed face', '面部情绪|恼火': 'annoyed irritated expression, slight scowl', '面部情绪|皱眉': 'frowning, deeply furrowed brows', '面部情绪|震惊': 'shocked stunned expression, jaw dropped, wide eyes', '面部情绪|害怕': 'scared fearful expression, trembling, wide eyes', '面部情绪|惊恐': 'terrified panicked expression, dilated pupils', '面部情绪|紧张': 'nervous tense expression, lip biting', '面部情绪|焦虑': 'anxious uneasy expression, furrowed brow', '面部情绪|担忧': 'worried concerned expression, downturned mouth', '面部情绪|怀疑': 'suspicious doubting expression, narrowed eyes, raised eyebrow', '面部情绪|困惑': 'confused puzzled expression, head slightly tilted', '面部情绪|迷茫': 'lost dazed blank expression, unfocused eyes', '面部情绪|疲惫': 'tired exhausted expression, drooping eyelids', '面部情绪|困倦': 'sleepy drowsy expression, half-closed eyes', '面部情绪|无聊': 'bored listless expression, flat gaze', '面部情绪|叹气': 'sighing exasperated expression, half-lidded eyes', '面部情绪|轻蔑': 'contemptuous disdainful look, curled lip', '面部情绪|嘲讽': 'sneering mocking expression, asymmetric smirk', '面部情绪|傲娇': 'haughty proud expression, chin raised, pouty', '面部情绪|坚定': 'determined resolute expression, intense focused eyes', '面部情绪|专注': 'focused attentive expression, sharp gaze', '面部情绪|漫不经心': 'casual nonchalant expression, relaxed detached look', '面部情绪|羞愧': 'ashamed embarrassed expression, blushing cheeks, lowered gaze', '面部情绪|慌乱': 'flustered panicked expression, sweating drop', '面部情绪|渴望': 'longing yearning expression, wistful eyes', '面部情绪|痛苦': 'pained anguished expression, grimacing', '面部情绪|厌恶': 'disgusted repulsed expression, wrinkled nose', '面部情绪|得意': 'triumphant smug expression, self-satisfied grin', '面部情绪|好奇': 'curious inquisitive expression, wide attentive eyes', '面部情绪|感动': 'deeply moved touched expression, teary soft smile',
     '上半身角度|正面': 'front view facing straight toward the camera', '上半身角度|四分之三（右）': 'three-quarter view with the head turned slightly to the right', '上半身角度|四分之三（左）': 'three-quarter view with the head turned slightly to the left',
   };
   const fixed = {
@@ -62,48 +61,442 @@
     '微微垂眸': 'Let the visible open eyes look slightly downward, with a gentle lowering of the eyelids.',
     '闭眼': 'Both eyes are gently closed, with natural eyelid contours; do not show irises or eye catchlights.',
   };
-  // 明确指定视线时移除预设里附带的朝向；闭眼时改用不要求睁眼的情绪描述。
-  const directionNeutralExpressions = {
-    '害羞微笑': 'shy bashful smile',
-    '腼腆微笑': 'bashful timid smile',
-    '羞愧': 'ashamed embarrassed expression, blushing cheeks',
-    '迷茫': 'lost dazed expression',
-    '悲伤': 'sad sorrowful expression',
+  // Keep all open-eye and gaze wording isolated from base/brows/cheeks/mouth so closed-eye and gaze overrides drop slots cleanly without patch tables.
+  const emotionIntensities = {
+    '克制': {
+      prefix: 'restrained ',
+      guide: 'Keep the expression restrained and micro-scale, with minimal facial distortion and no theatrical exaggeration.',
+    },
+    '自然': {
+      prefix: '',
+      guide: 'Keep facial muscle engagement natural and believable for a candid portrait.',
+    },
+    '明显': {
+      prefix: 'pronounced ',
+      guide: 'Let the facial tension and muscle engagement read clearly while keeping anatomy believable.',
+    },
   };
-  const closedEyeExpressions = {
-    '大笑': 'laughing openly', '眨眼': 'playful expression, slight smile',
-    '开心': 'happy cheerful expression', '喜悦': 'joyful beaming expression', '兴奋': 'excited thrilled expression',
-    '含泪': 'tearful sorrowful expression, a faint tear on the cheek',
-    '愤怒': 'angry expression, furrowed brows', '冰冷': 'cold emotionless expression',
-    '深情': 'deeply affectionate expression', '温柔': 'affectionate gentle expression',
-    '暴怒': 'furious enraged expression, flushed face', '震惊': 'shocked stunned expression, jaw dropped',
-    '害怕': 'scared fearful expression, trembling',
-    '惊恐': 'terrified panicked expression', '怀疑': 'suspicious doubting expression, raised eyebrow',
-    '疲惫': 'tired exhausted expression', '困倦': 'sleepy drowsy expression',
-    '叹气': 'sighing exasperated expression', '专注': 'focused attentive expression',
-    '坚定': 'determined resolute expression', '好奇': 'curious inquisitive expression',
-    '感动': 'deeply moved touched expression, soft smile',
+  const emotionProfiles = {
+    // 平静与喜
+    '平静': {
+      base: 'calm neutral expression',
+      brows: 'relaxed brows at their natural resting height',
+      eyes: 'calm relaxed eyelids with an unstrained, neutral expression',
+      cheeks: 'relaxed cheeks and jaw with no tension',
+      mouth: 'mouth fully closed with soft, resting lips',
+    },
+    '淡淡微笑': {
+      base: 'soft gentle smile',
+      brows: 'relaxed brows with a smooth forehead',
+      eyes: 'gently softened lower eyelids with faint warmth at the outer corners',
+      cheeks: 'slight upward lift in the cheeks without deep creases',
+      mouth: 'lips closed with both corners gently upturned',
+    },
+    '灿烂笑容': {
+      base: 'bright open smile',
+      brows: 'slightly lifted, relaxed brows',
+      eyes: 'warmly lifted lower eyelids with soft laughter lines at the outer corners',
+      cheeks: 'rounded, lifted cheeks with natural smile folds',
+      mouth: 'broad smile with upper teeth clearly visible and relaxed jaw',
+    },
+    '咧嘴笑': {
+      base: 'cheerful wide grin',
+      brows: 'lightly raised brows',
+      eyes: 'upbeat, slightly narrowed lower eyelids with warm outer-corner crinkles',
+      cheeks: 'full lifted cheeks',
+      mouth: 'wide grin pulling the corners back with teeth showing',
+    },
+    '大笑': {
+      base: 'laughing openly',
+      brows: 'lifted, relaxed brows',
+      eyes: 'joyfully crinkled outer eye corners with softly squeezed lower eyelids',
+      cheeks: 'high, rounded cheeks with clear smile creases',
+      mouth: 'open laughing mouth with teeth visible and dropped jaw',
+    },
+    '腼腆微笑': {
+      base: 'bashful timid smile',
+      brows: 'softly relaxed brows with slight inner-brow gentleness',
+      eyes: 'soft, slightly shy eyelid tension',
+      cheeks: 'subtle lift in the cheeks with a faint warm flush',
+      mouth: 'small closed-lip smile with softly tucked corners',
+      gazeMode: 'expression',
+    },
+    '坏笑': {
+      base: 'confident smirk',
+      brows: 'subtle asymmetric brow lift on one side',
+      eyes: 'slightly narrowed lower eyelids with a knowing glint',
+      cheeks: 'asymmetric cheek lift on the smiling side',
+      mouth: 'lips closed with one corner of the mouth raised',
+    },
+    '俏皮': {
+      base: 'playful mischievous expression',
+      brows: 'one eyebrow lightly raised in a teasing arch',
+      eyes: 'lively, lightly crinkled lower eyelids',
+      cheeks: 'light upward lift in the cheeks',
+      mouth: 'playful closed smile with a subtle upward curl at the corners',
+    },
+    '眨眼': {
+      base: 'playful teasing expression',
+      brows: 'lightly raised brow on the open side',
+      eyes: 'playful wink, one eye closed with the other eye bright and amused',
+      cheeks: 'gentle cheek lift on the winking side',
+      mouth: 'light, playful closed smile',
+    },
+    // 开心与兴奋
+    '开心': {
+      base: 'happy cheerful expression',
+      brows: 'relaxed, lightly lifted brows',
+      eyes: 'bright, warm eyes with softly lifted lower eyelids',
+      cheeks: 'naturally lifted cheeks',
+      mouth: 'warm, relaxed smile with upturned corners',
+    },
+    '喜悦': {
+      base: 'joyful beaming expression',
+      brows: 'gently lifted, open brows',
+      eyes: 'warm, smiling eye corners with uplifted lower eyelids',
+      cheeks: 'visibly lifted, glowing cheeks',
+      mouth: 'radiant open smile with softly parted lips',
+    },
+    '兴奋': {
+      base: 'excited thrilled expression',
+      brows: 'clearly raised, energized brows',
+      eyes: 'wide, alert eyes with lifted upper eyelids',
+      cheeks: 'high, energized cheek lift',
+      mouth: 'enthusiastic open smile with slightly parted teeth',
+    },
+    '得意': {
+      base: 'triumphant smug expression',
+      brows: 'slightly arched, self-assured brows',
+      eyes: 'lightly narrowed lower eyelids with composed amusement',
+      cheeks: 'subtle cheek lift accompanying the grin',
+      mouth: 'self-satisfied asymmetric grin with lips closed',
+    },
+    '自信': {
+      base: 'confident self-assured expression',
+      brows: 'steady, level brows with a calm forehead',
+      eyes: 'steady, composed eyelids with calm poise',
+      cheeks: 'relaxed cheeks and settled jaw',
+      mouth: 'composed, subtle closed smile with balanced lip tension',
+    },
+    '傲娇': {
+      base: 'haughty proud expression',
+      brows: 'subtly elevated brows with cool composure',
+      eyes: 'lightly hooded upper eyelids with a poised look',
+      cheeks: 'firm cheeks with a slightly raised chin posture',
+      mouth: 'slight pout with lightly pursed lips',
+    },
+    // 爱与感动
+    '温柔': {
+      base: 'gentle affectionate expression',
+      brows: 'completely relaxed, softly arched brows',
+      eyes: 'soft, relaxed eyelids with warm gentle attention',
+      cheeks: 'delicate, relaxed cheek softness',
+      mouth: 'tender closed smile with relaxed lips',
+    },
+    '深情': {
+      base: 'deeply affectionate expression',
+      brows: 'softly relaxed brows with a faint inner warmth',
+      eyes: 'tender, steady eyelids with quiet emotional warmth',
+      cheeks: 'softly relaxed cheeks without strain',
+      mouth: 'gentle, barely upturned closed lips',
+    },
+    '感动': {
+      base: 'deeply moved touched expression',
+      brows: 'inner eyebrows subtly drawn upward in tender emotion',
+      eyes: 'soft, slightly moist lower eyelid rims with quiet warmth',
+      cheeks: 'gentle cheek lift with a soft emotional flush',
+      mouth: 'soft, grateful closed smile with slightly quivering delicacy',
+    },
+    '渴望': {
+      base: 'longing yearning expression',
+      brows: 'inner brows subtly lifted with faint forehead softness',
+      eyes: 'wistful, gently opened eyelids',
+      cheeks: 'relaxed cheeks and slightly softened jaw',
+      mouth: 'lips barely parted in quiet anticipation',
+    },
+    '害羞微笑': {
+      base: 'shy bashful smile',
+      brows: 'softly relaxed brows',
+      eyes: 'gentle, slightly lowered upper eyelids',
+      cheeks: 'softly lifted cheeks with a natural light blush',
+      mouth: 'sweet, restrained closed smile with tucked corners',
+      gazeMode: 'expression',
+    },
+    // 哀伤
+    '悲伤': {
+      base: 'sad sorrowful expression',
+      brows: 'inner eyebrows drawn gently inward and upward',
+      eyes: 'heavy, slightly softened eyelids with quiet sorrow',
+      cheeks: 'slack, unlifted cheeks',
+      mouth: 'relaxed lips with corners softly downturned',
+      gazeMode: 'expression',
+    },
+    '含泪': {
+      base: 'tearful sorrowful expression',
+      brows: 'inner eyebrows lifted with tender tension between them',
+      eyes: 'glistening moisture welling along the lower eyelid rims',
+      cheeks: 'slight tension in the cheeks with a faint tear sheen near the lower rim',
+      mouth: 'softly pressed, slightly downturned lips',
+    },
+    '哭泣': {
+      base: 'crying expression',
+      brows: 'inner eyebrows drawn tightly inward and upward',
+      eyes: 'moist, reddened eyelid rims with slight squinting tension',
+      cheeks: 'natural tear tracks glistening down the cheeks with slight flushing',
+      mouth: 'trembling, downturned lips slightly parted',
+    },
+    '忧郁': {
+      base: 'melancholy gloomy expression',
+      brows: 'lightly heavy, flattened brows',
+      eyes: 'slightly relaxed, heavy upper eyelids',
+      cheeks: 'still, relaxed cheeks with low muscle tone',
+      mouth: 'closed lips resting flat with a faint downward turn',
+      gazeMode: 'expression',
+    },
+    '痛苦': {
+      base: 'pained anguished expression',
+      brows: 'brows knitted tightly inward and upward with a clear crease between them',
+      eyes: 'tightly squeezed eyelids with strained outer corners',
+      cheeks: 'raised upper cheeks and tensed nose bridge',
+      mouth: 'grimacing, tense lips drawn back and slightly open',
+    },
+    '迷茫': {
+      base: 'lost dazed expression',
+      brows: 'slightly slack, faintly lifted inner brows',
+      eyes: 'relaxed, slightly distant eyelids',
+      cheeks: 'neutral, slack cheeks and relaxed jaw',
+      mouth: 'lips resting neutrally or barely parted without tension',
+      gazeMode: 'expression',
+    },
+    // 恐与忧
+    '害怕': {
+      base: 'scared fearful expression',
+      brows: 'eyebrows raised and drawn slightly together',
+      eyes: 'widened eyes with lifted upper eyelids and tense lower lids',
+      cheeks: 'drawn, slightly tense cheeks',
+      mouth: 'lips pulled slightly back and barely parted with jaw tension',
+    },
+    '惊恐': {
+      base: 'terrified panicked expression',
+      brows: 'eyebrows pulled high and tightly inward with horizontal forehead tension',
+      eyes: 'wide, starkly opened eyelids showing clear sclera above the iris',
+      cheeks: 'pulled, tight cheeks and flared nostrils',
+      mouth: 'open, tense mouth with pulled-back corners',
+    },
+    '紧张': {
+      base: 'nervous tense expression',
+      brows: 'brows slightly drawn together with subtle forehead tension',
+      eyes: 'alert, slightly tight eyelids',
+      cheeks: 'tight jaw and restrained cheek tension',
+      mouth: 'lips pressed lightly together or gently holding the lower lip',
+    },
+    '焦虑': {
+      base: 'anxious uneasy expression',
+      brows: 'inner brows drawn inward with a light crease between them',
+      eyes: 'slightly widened, restless eyelid tension',
+      cheeks: 'subtle tightness along the jawline',
+      mouth: 'closed, slightly tense lips with faint downward pull',
+    },
+    '担忧': {
+      base: 'worried concerned expression',
+      brows: 'inner eyebrows angled softly upward and inward',
+      eyes: 'concerned, gently focused eyelids',
+      cheeks: 'softly restrained cheeks',
+      mouth: 'closed lips with subtly downturned corners',
+    },
+    '疲惫': {
+      base: 'tired exhausted expression',
+      brows: 'heavy, unlifted brows',
+      eyes: 'heavy, slightly drooping upper eyelids with tired under-eye relaxation',
+      cheeks: 'slack cheeks with low facial tension',
+      mouth: 'relaxed, flat closed lips',
+    },
+    '困倦': {
+      base: 'sleepy drowsy expression',
+      brows: 'softly relaxed, low brows',
+      eyes: 'softly half-closed upper eyelids',
+      cheeks: 'completely slack cheeks and heavy jaw',
+      mouth: 'softly resting lips, closed or barely parted',
+    },
+    '无聊': {
+      base: 'bored listless expression',
+      brows: 'flat, unengaged brows',
+      eyes: 'lightly lowered upper eyelids with flat, unenergetic tension',
+      cheeks: 'completely neutral, unlifted cheeks',
+      mouth: 'closed, flat lips with zero smile',
+    },
+    '叹气': {
+      base: 'sighing exasperated expression',
+      brows: 'inner brows slightly heavy with mild resignation',
+      eyes: 'softly lowered upper eyelids',
+      cheeks: 'relaxed, slightly deflated cheeks',
+      mouth: 'lips slightly parted in a quiet exhale',
+    },
+    // 怒与蔑
+    '愤怒': {
+      base: 'angry expression',
+      brows: 'eyebrows drawn downward and inward with a distinct vertical crease between them',
+      eyes: 'narrowed, intense eyelids with taut lower lids',
+      cheeks: 'clenched jaw and slight tension along the nostrils',
+      mouth: 'lips pressed firmly together with slight downward tension at the corners',
+    },
+    '暴怒': {
+      base: 'furious enraged expression',
+      brows: 'eyebrows forced steeply downward and inward with deep glabella creases',
+      eyes: 'hard, fiercely taut eyelids',
+      cheeks: 'flushed cheeks, flared nostrils and tightly clenched jaw',
+      mouth: 'tense, snarling or tightly compressed lips',
+    },
+    '恼火': {
+      base: 'annoyed irritated expression',
+      brows: 'brows slightly lowered and pulled inward',
+      eyes: 'lightly narrowed, impatient eyelids',
+      cheeks: 'mild jaw tightness',
+      mouth: 'slight scowl with pressed lips and subtly downturned corners',
+    },
+    '皱眉': {
+      base: 'frowning expression',
+      brows: 'deeply furrowed brows drawn close together',
+      eyes: 'slightly compressed upper eyelids beneath the lowered brow',
+      cheeks: 'restrained cheek tension',
+      mouth: 'firmly closed, neutral-to-downturned lips',
+    },
+    '轻蔑': {
+      base: 'contemptuous disdainful expression',
+      brows: 'one brow subtly flattened while the other stays cool and level',
+      eyes: 'cool, slightly narrowed eyelids',
+      cheeks: 'slight asymmetric tightness on one side of the mouth',
+      mouth: 'subtle unilateral lip curl with closed mouth',
+    },
+    '嘲讽': {
+      base: 'sneering mocking expression',
+      brows: 'asymmetric, slightly arched brow',
+      eyes: 'narrowed, sardonic lower eyelids',
+      cheeks: 'asymmetric lift along one side of the nose and cheek',
+      mouth: 'asymmetric smirk with one upper lip edge slightly raised',
+    },
+    '厌恶': {
+      base: 'disgusted repulsed expression',
+      brows: 'brows lowered over a scrunched bridge of the nose',
+      eyes: 'narrowed eyelids with raised lower lids',
+      cheeks: 'wrinkled nose bridge and lifted upper cheeks',
+      mouth: 'upper lip drawn slightly upward with tense corners',
+    },
+    '冰冷': {
+      base: 'cold emotionless expression',
+      brows: 'completely flat, immobile brows',
+      eyes: 'still, unblinking eyelid poise with zero warmth',
+      cheeks: 'smooth, unmoved cheeks and firm jaw',
+      mouth: 'flat, firmly closed lips with neutral corners',
+    },
+    // 惊与思
+    '惊讶': {
+      base: 'surprised expression',
+      brows: 'eyebrows smoothly raised with light forehead lift',
+      eyes: 'opened, alert eyelids with clear eye whites',
+      cheeks: 'relaxed, slightly lengthened cheeks',
+      mouth: 'lips slightly parted with a relaxed jaw',
+    },
+    '震惊': {
+      base: 'shocked stunned expression',
+      brows: 'eyebrows lifted high with clear forehead creases',
+      eyes: 'widely opened eyelids in sudden astonishment',
+      cheeks: 'drawn-down cheeks from the open jaw',
+      mouth: 'jaw dropped with mouth clearly open',
+    },
+    '怀疑': {
+      base: 'suspicious doubting expression',
+      brows: 'one eyebrow subtly lowered while the other lifts slightly',
+      eyes: 'slightly narrowed eyelids in quiet scrutiny',
+      cheeks: 'minimal cheek movement with quiet composure',
+      mouth: 'closed lips with a faint asymmetric press',
+    },
+    '困惑': {
+      base: 'confused puzzled expression',
+      brows: 'brows drawn lightly together with subtle asymmetry',
+      eyes: 'mildly squinting, questioning eyelids',
+      cheeks: 'relaxed cheeks',
+      mouth: 'closed, slightly pursed or uncertain lips',
+    },
+    '好奇': {
+      base: 'curious inquisitive expression',
+      brows: 'eyebrows subtly raised with an open forehead',
+      eyes: 'bright, alert eyelids with engaged attention',
+      cheeks: 'lightly lifted, receptive cheeks',
+      mouth: 'softly closed lips with a faint hint of engagement',
+    },
+    '专注': {
+      base: 'focused attentive expression',
+      brows: 'brows settled slightly lower in calm concentration',
+      eyes: 'steady, slightly narrowed eyelids with composed focus',
+      cheeks: 'still, composed cheeks and settled jaw',
+      mouth: 'relaxed, firmly closed lips',
+    },
+    '坚定': {
+      base: 'determined resolute expression',
+      brows: 'level, slightly lowered brows with quiet resolve',
+      eyes: 'steady, composed eyelids with clear determination',
+      cheeks: 'firm jawline and composed cheeks',
+      mouth: 'lips closed with steady, balanced firmness',
+    },
+    '严肃': {
+      base: 'serious composed expression',
+      brows: 'level, slightly lowered brows without anger',
+      eyes: 'calm, steady eyelids',
+      cheeks: 'composed cheeks and firm jaw',
+      mouth: 'neutral, firmly closed lips',
+    },
+    '羞愧': {
+      base: 'ashamed embarrassed expression',
+      brows: 'inner brows subtly lifted in self-consciousness',
+      eyes: 'softly lowered, self-conscious eyelids',
+      cheeks: 'noticeable warm blush across the cheeks',
+      mouth: 'tightly closed, slightly downturned lips',
+      gazeMode: 'expression',
+    },
+    '慌乱': {
+      base: 'flustered panicked expression',
+      brows: 'tense, slightly lifted and knitted brows',
+      eyes: 'widened, unsettled eyelids',
+      cheeks: 'light warm flush and tense jaw',
+      mouth: 'slightly parted, tense lips',
+    },
+    '漫不经心': {
+      base: 'casual nonchalant expression',
+      brows: 'relaxed, slightly indifferent brows',
+      eyes: 'lightly relaxed upper eyelids with an unhurried look',
+      cheeks: 'completely relaxed cheeks',
+      mouth: 'softly closed, effortless neutral lips',
+      gazeMode: 'expression',
+    },
   };
   const has = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 
   function resolvePerformance(v) {
-    // 自定义可以同时表达情绪、视线和闭眼状态，直接采用，不猜测或改写自由文本。
+    // 自定义可以同时表达情绪、强度、视线和闭眼状态，直接采用，不猜测或改写自由文本。
     if (!E.omitted(v.emoNote)) return { expression: E.text(v.emoNote), gaze: '', eyeDetail: '' };
     const emotion = same(v.emotion) ? '平静' : E.text(v.emotion);
+    const intensity = emotionIntensities[has(emotionIntensities, v.emotionIntensity) ? v.emotionIntensity : '自然'];
     const gaze = has(gazeDirections, v.gaze) ? v.gaze : '随表情';
-    let expression = emotion === '慌乱' ? 'flustered panicked expression, tense brows' : get('面部情绪', emotion);
-    if (gaze !== '随表情' && has(directionNeutralExpressions, emotion)) expression = directionNeutralExpressions[emotion];
-    if (gaze === '闭眼' && has(closedEyeExpressions, emotion)) expression = closedEyeExpressions[emotion];
+    const closed = gaze === '闭眼';
+    const profile = has(emotionProfiles, emotion) ? emotionProfiles[emotion] : null;
+    let expression;
+    if (profile) {
+      const cues = [profile.brows, closed ? '' : profile.eyes, profile.cheeks, profile.mouth].filter(Boolean);
+      expression = intensity.prefix + profile.base + ' — ' + cues.join('; ') + '. ' + intensity.guide;
+    } else {
+      expression = intensity.prefix + emotion + '. ' + intensity.guide;
+    }
     let direction = gazeDirections[gaze];
     if (!direction) {
-      direction = ['害羞微笑', '腼腆微笑', '羞愧', '悲伤', '忧郁', '迷茫', '漫不经心'].includes(emotion)
+      direction = profile && profile.gazeMode === 'expression'
         ? 'Let the gaze follow the chosen expression naturally.'
         : 'When an eye is open, let its gaze rest naturally toward the camera, with attention consistent with the chosen expression.';
     }
     return {
       expression,
-      gaze: 'Gaze: ' + direction + ' Keep the selected head angle; eye direction does not turn the head.' + (emotion === '眨眼' && gaze !== '闭眼' ? ' Keep the wink; gaze direction applies only to the open eye.' : ''),
-      eyeDetail: gaze === '闭眼' ? '' : 'For visibly open eyes only, retain natural iris variation and a delicate moist eye rim, with restrained catchlights matching the single studio key light. Let eyelid tension follow the expression.',
+      gaze: 'Gaze: ' + direction + ' Keep the selected head angle; eye direction does not turn the head.' + (emotion === '眨眼' && !closed ? ' Keep the wink; gaze direction applies only to the open eye.' : ''),
+      eyeDetail: closed ? '' : 'For visibly open eyes only, retain natural iris variation and a delicate moist eye rim, with restrained catchlights matching the single studio key light. Let eyelid tension follow the expression.',
     };
   }
 
@@ -155,7 +548,7 @@
     parts.push([
       'RIGHT VIEW: one tight chest-up portrait, ' + angle + ', the bottom edge of the frame cuts at mid-chest level — only the head, shoulders and upper chest are visible, the face fills most of its section, face in sharp focus. Do not show the waist, stomach, or lower torso. Fitted inside its own one-third section at the same width and scale proportion as the two full-body views — it must not spread wider than the other views.',
       portraitIdentity,
-      'Expression: ' + performance.expression + '.', performance.gaze,
+      'Expression: ' + performance.expression.replace(/\.+$/, '') + '.', performance.gaze,
       skin ? skin.portrait : '', skin ? performance.eyeDetail : '',
       'This portrait is the only place the face appears on this sheet.',
     ].filter(Boolean).join(' '));

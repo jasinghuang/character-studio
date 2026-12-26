@@ -1,43 +1,97 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="atelier">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="组装角色设定，一键生成并复制角色卡生图提示词。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="组装角色设定，实时生成并复制 16:9 三视图角色卡生图提示词。">
   <title>Character Studio · 角色卡提示词</title>
-  <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=5">
-  <script src="assets/prompt-engine.js" defer></script>
-  <script src="assets/character-prompt.js?v=6" defer></script>
-  <script src="assets/schema.js?v=5" defer></script>
-  <script src="assets/app.js?v=4" defer></script>
+  <link rel="icon" href="assets/icon.svg?v=3" type="image/svg+xml">
+  <script>
+    try {
+      var mode = localStorage.getItem('character-studio.theme.v1') || 'auto';
+      var theme = mode === 'auto'
+        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'darkroom' : 'atelier')
+        : mode;
+      document.documentElement.setAttribute('data-theme', theme === 'darkroom' ? 'darkroom' : 'atelier');
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/style.css?v=6">
+  <script src="assets/prompt-engine.js?v=2" defer></script>
+  <script src="assets/character-prompt.js?v=7" defer></script>
+  <script src="assets/schema.js?v=6" defer></script>
+  <script src="assets/app.js?v=5" defer></script>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="./" aria-label="Character Studio 首页"><span class="brand-mark">C</span><span>character studio</span></a><span class="top-note">角色卡提示词工具</span></header>
-  <main>
-    <div class="intro"><div><p class="eyebrow">CHARACTER REFERENCE SHEET</p><h1>角色卡生成工具</h1></div><div class="format-badge"><span class="frame-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>三视图角色卡<small>16:9 · 固定排版</small></span></div></div>
-    <div class="workspace">
-      <section class="settings" aria-label="角色设定">
-        <div class="section-top"><h2>角色设定</h2><button class="text-button" id="reset" type="button">恢复默认</button></div>
-        <form id="settingsForm"><div id="fields"></div></form>
-        <p class="draft-note" id="draftStatus" role="status">设定自动保存在当前浏览器</p>
-      </section>
-      <aside class="output-column" aria-label="提示词工作区">
-        <section class="output-panel">
-          <div class="output-header"><div><p class="eyebrow">YOUR PROMPT</p><h2>生成提示词</h2></div><span class="state-tag" id="promptState">等待生成</span></div>
-          <p class="output-description">复制提示词到生图网站时，一并上传人物参考照片。建议正面、胸部以上，五官清晰无遮挡。</p>
-          <button class="primary-button generate-button" id="generate" type="button"><span id="generateLabel">生成提示词</span><span aria-hidden="true">↗</span></button>
-          <div class="prompt-shell"><label class="sr-only" for="prompt">角色卡生图提示词，可编辑</label><textarea id="prompt" spellcheck="false" placeholder="完成左侧设定后，点击「生成提示词」。&#10;&#10;这里会生成完整的生图指令，你也可以继续编辑。"></textarea></div>
-          <div class="output-footer"><span id="promptCount">英文提示词 · 自定义内容原样保留</span><button class="copy-button" id="copy" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1" stroke="currentColor" stroke-width="1.6"/></svg><span id="copyLabel">复制提示词</span></button></div>
-          <p class="copy-help" id="copyHelp" hidden>提示词已选中，请按 ⌘C 或 Ctrl+C 复制。</p>
-        </section>
-        <section class="reference-panel"><div class="reference-heading"><h3>目标排版</h3><span>AI 示例</span></div><button class="example-button" id="exampleOpen" aria-label="放大查看角色卡示例" type="button"><img src="assets/character-example.jpg?v=2" alt="三视图角色卡：左侧正面服装，中间背面全身，右侧胸部以上人像"><span aria-hidden="true">↗</span></button></section>
-      </aside>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Character Studio 首页">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span class="brand-name">Character Studio</span>
+    </a>
+    <div class="topbar-actions">
+      <div class="theme-seg" role="group" aria-label="界面皮肤">
+        <button type="button" class="theme-btn" data-theme-mode="auto" aria-pressed="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18V3z" fill="currentColor"/></svg>
+          跟随系统
+        </button>
+        <button type="button" class="theme-btn" data-theme-mode="atelier" aria-pressed="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          浅灰
+        </button>
+        <button type="button" class="theme-btn" data-theme-mode="darkroom" aria-pressed="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          暗房
+        </button>
+      </div>
+      <button type="button" class="reset-all-btn" id="resetAll">恢复默认</button>
     </div>
-    <footer class="page-footer"><span>Character Studio by Jas</span><span>提示词在本机组装 · 无需 API Key</span></footer>
+  </header>
+
+  <main class="workbench">
+    <section class="controls-pane" aria-label="角色设定">
+      <div class="tabs-bar" role="tablist" aria-label="设定分类">
+        <button type="button" role="tab" class="tab-btn" data-tab="basics" aria-selected="true">基础外形 <span class="tab-dot" id="dot-basics" hidden></span></button>
+        <button type="button" role="tab" class="tab-btn" data-tab="outfit" aria-selected="false">发型与服装 <span class="tab-dot" id="dot-outfit" hidden></span></button>
+        <button type="button" role="tab" class="tab-btn" data-tab="emotion" aria-selected="false">表情与细节 <span class="tab-dot" id="dot-emotion" hidden></span></button>
+      </div>
+      <div class="pane-body" id="paneBody"></div>
+    </section>
+
+    <aside class="output-pane" aria-label="提示词工作区">
+      <div class="sheet-bar">
+        <button type="button" class="sheet-thumb" id="openExample" aria-label="放大查看三视图示例">
+          <img src="assets/character-example.jpg?v=2" alt="16:9 三视图角色卡示例">
+        </button>
+        <div class="sheet-meta">
+          <strong>16:9 三视图角色卡</strong>
+          <span>正面服装 · 全身背面 · 右侧胸像</span>
+        </div>
+      </div>
+
+      <div class="summary-bar" id="summaryBar" aria-label="已调整的设定"></div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <h2>提示词</h2>
+          <button type="button" class="sync-btn" id="resyncBtn" hidden>恢复实时同步</button>
+        </div>
+        <label class="sr-only" for="promptOut">实时组装的角色卡生图提示词</label>
+        <textarea id="promptOut" class="prompt-area" spellcheck="false"></textarea>
+        <div class="prompt-foot">
+          <span class="char-count" id="charCount">0 字符</span>
+          <button type="button" class="copy-btn" id="copyBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" id="copyIcon"><rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1" stroke="currentColor" stroke-width="1.9"/></svg>
+            <span id="copyLabel">复制提示词</span>
+          </button>
+        </div>
+      </div>
+    </aside>
   </main>
-  <dialog id="exampleDialog" aria-label="角色卡示例大图"><button id="exampleClose" class="dialog-close" type="button" aria-label="关闭角色卡示例">×</button><img src="assets/character-example.jpg?v=2" alt="三视图角色卡完整示例"></dialog>
+
+  <dialog id="exampleDlg" aria-label="三视图示例大图">
+    <button type="button" class="dlg-close" id="closeExample" aria-label="关闭示例">×</button>
+    <img src="assets/character-example.jpg?v=2" alt="三视图角色卡完整示例">
+  </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 </body>
 </html>
