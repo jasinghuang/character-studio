@@ -4,153 +4,98 @@
   const { sections, defaults } = window.CharacterSchema;
   const DRAFT_KEY = 'character-studio.draft.v1';
   const THEME_KEY = 'character-studio.theme.v1';
+  const THUMB_VER = 'v=5';
 
   const PREV_SVG = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const NEXT_SVG = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const PLUS_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.5V12.5M3.5 8H12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
   const REF_CHECK = '<span class="ref-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 
-  /* ── Theme-Adaptive Vector Artwork ── */
-  const STYLE_SVGS = {
-    '逼真真人': '<svg viewBox="0 0 100 84" fill="none"><defs><radialGradient id="s1" cx="38%" cy="32%" r="62%"><stop offset="0%" stop-color="#faf7f2"/><stop offset="56%" stop-color="#d8d3c8"/><stop offset="100%" stop-color="#a8a397"/></radialGradient></defs><ellipse cx="50" cy="28" rx="12.5" ry="15" fill="url(#s1)"/><path d="M22 84C24 64 34 55 50 55C66 55 76 64 78 84" fill="#525750"/><path d="M42 50C45 57 55 57 58 50L56 41H44L42 50Z" fill="#d0cabd"/></svg>',
-    '超写实': '<svg viewBox="0 0 100 84" fill="none"><defs><linearGradient id="s2" x1="22" y1="12" x2="78" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="48%" stop-color="#cbc5b8"/><stop offset="100%" stop-color="#7c776d"/></linearGradient></defs><ellipse cx="50" cy="28" rx="12.5" ry="15" fill="url(#s2)"/><path d="M22 84C24 63 34 54 50 54C66 54 76 63 78 84" fill="#323632"/><path d="M42 50C45 57 55 57 58 50L56 41H44L42 50Z" fill="#c0b9ac"/><circle cx="75" cy="18" r="6.5" stroke="var(--art-mid)" stroke-width="1" stroke-dasharray="2 2"/></svg>',
-    '游戏角色': '<svg viewBox="0 0 100 84" fill="none"><path d="M50 11L62 20L59 38L50 44L41 38L38 20L50 11Z" fill="#c7cdd8" stroke="#475569" stroke-width="1.3"/><path d="M20 84L27 60L39 53L50 59L61 53L73 60L80 84H20Z" fill="#3b495e"/><path d="M27 60L41 65L50 59L59 65L73 60" stroke="#94a3b8" stroke-width="1.4"/></svg>',
-    '动画电影': '<svg viewBox="0 0 100 84" fill="none"><path d="M37 26C37 17 43 12 50 12C57 12 63 17 63 26C63 36 57 42 50 44C43 42 37 36 37 26Z" fill="#fdece2" stroke="var(--art-ink)" stroke-width="1.7"/><path d="M50 12C57 12 63 17 63 26C63 36 57 42 50 44V12Z" fill="#f1d3bf"/><path d="M24 84C27 64 36 55 50 55C64 55 73 64 76 84Z" fill="#4f6d9a" stroke="var(--art-ink)" stroke-width="1.7"/></svg>',
-    '3D 渲染': '<svg viewBox="0 0 100 84" fill="none"><defs><radialGradient id="s5" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#d5dbe6"/><stop offset="100%" stop-color="#8f99aa"/></radialGradient></defs><rect x="37" y="12" width="26" height="30" rx="13" fill="url(#s5)"/><path d="M22 84C24 62 34 52 50 52C66 52 76 62 78 84" fill="url(#s5)"/><ellipse cx="44" cy="21" rx="3.8" ry="5" fill="#fff" opacity="0.68"/></svg>'
+  /* ── Complete 78 Photographic WebP Thumbnails ── */
+  const PHOTO_THUMBS = {
+    'photoStyle|逼真真人': 'assets/thumbs/style-photo.webp',
+    'photoStyle|超写实': 'assets/thumbs/style-hyper.webp',
+    'photoStyle|游戏角色': 'assets/thumbs/style-game.webp',
+    'photoStyle|动画电影': 'assets/thumbs/style-anime.webp',
+    'photoStyle|3D 渲染': 'assets/thumbs/style-3d.webp',
+    'bodyType|纤瘦': 'assets/thumbs/body-skinny.webp',
+    'bodyType|苗条': 'assets/thumbs/body-slim.webp',
+    'bodyType|普通': 'assets/thumbs/body-average.webp',
+    'bodyType|丰满': 'assets/thumbs/body-curvy.webp',
+    'bodyType|肌肉': 'assets/thumbs/body-muscular.webp',
+    'bodyType|微胖': 'assets/thumbs/body-chubby.webp',
+    'skinTone|白皙': 'assets/thumbs/tone-fair.webp',
+    'skinTone|浅色': 'assets/thumbs/tone-light.webp',
+    'skinTone|自然': 'assets/thumbs/tone-medium.webp',
+    'skinTone|小麦色': 'assets/thumbs/tone-tan.webp',
+    'skinTone|深色': 'assets/thumbs/tone-dark.webp',
+    'skinState|自然半哑光': 'assets/thumbs/skin-matte.webp',
+    'skinState|运动后微汗': 'assets/thumbs/skin-sweat.webp',
+    'skinState|雨后湿润': 'assets/thumbs/skin-rain.webp',
+    'skinState|轻薄底妆': 'assets/thumbs/skin-makeup.webp',
+    'hairStyle|长直发': 'assets/thumbs/hair-long-straight.webp',
+    'hairStyle|大波浪卷': 'assets/thumbs/hair-wavy.webp',
+    'hairStyle|羊毛卷': 'assets/thumbs/hair-wool.webp',
+    'hairStyle|双马尾': 'assets/thumbs/hair-twintails.webp',
+    'hairStyle|齐肩短发': 'assets/thumbs/hair-shoulder.webp',
+    'hairStyle|波波头': 'assets/thumbs/hair-bob.webp',
+    'hairStyle|寸头': 'assets/thumbs/hair-buzz.webp',
+    'hairStyle|高马尾': 'assets/thumbs/hair-ponytail.webp',
+    'hairStyle|丸子头': 'assets/thumbs/hair-bun.webp',
+    'hairStyle|编发': 'assets/thumbs/hair-braid.webp',
+    'hairColor|黑色': 'assets/thumbs/hc-black.webp',
+    'hairColor|深棕': 'assets/thumbs/hc-brown.webp',
+    'hairColor|金色': 'assets/thumbs/hc-blonde.webp',
+    'hairColor|红色': 'assets/thumbs/hc-red.webp',
+    'hairColor|银灰': 'assets/thumbs/hc-silver.webp',
+    'hairColor|白色': 'assets/thumbs/hc-white.webp',
+    'outfit|T 恤牛仔裤': 'assets/thumbs/outfit-tee-jeans.webp',
+    'outfit|连帽卫衣': 'assets/thumbs/outfit-hoodie.webp',
+    'outfit|针织毛衣': 'assets/thumbs/outfit-sweater.webp',
+    'outfit|牛仔外套': 'assets/thumbs/outfit-denim.webp',
+    'outfit|衬衫长裤': 'assets/thumbs/outfit-shirt.webp',
+    'outfit|西装套装': 'assets/thumbs/outfit-suit.webp',
+    'outfit|风衣': 'assets/thumbs/outfit-trench.webp',
+    'outfit|连衣裙': 'assets/thumbs/outfit-dress.webp',
+    'outfit|旗袍': 'assets/thumbs/outfit-qipao.webp',
+    'outfit|羽绒服': 'assets/thumbs/outfit-down.webp',
+    'eyeColor|深棕色': 'assets/thumbs/eye-brown.webp',
+    'eyeColor|黑色': 'assets/thumbs/eye-black.webp',
+    'eyeColor|琥珀色': 'assets/thumbs/eye-amber.webp',
+    'eyeColor|灰蓝色': 'assets/thumbs/eye-bluegrey.webp',
+    'eyeColor|翠绿色': 'assets/thumbs/eye-green.webp',
+    'eyeColor|浅灰色': 'assets/thumbs/eye-lightgrey.webp',
+    'eyeColor|紫罗兰': 'assets/thumbs/eye-violet.webp',
+    'portraitAngle|四分之三（左）': 'assets/thumbs/angle-left.webp',
+    'portraitAngle|正面': 'assets/thumbs/angle-front.webp',
+    'portraitAngle|四分之三（右）': 'assets/thumbs/angle-right.webp',
+    'emotion|平静': 'assets/thumbs/emo-calm.webp',
+    'emotion|淡淡微笑': 'assets/thumbs/emo-soft-smile.webp',
+    'emotion|大笑': 'assets/thumbs/emo-laugh.webp',
+    'emotion|自信': 'assets/thumbs/emo-confident.webp',
+    'emotion|温柔': 'assets/thumbs/emo-gentle.webp',
+    'emotion|俏皮': 'assets/thumbs/emo-playful.webp',
+    'emotion|坏笑': 'assets/thumbs/emo-smirk.webp',
+    'emotion|冰冷': 'assets/thumbs/emo-cold.webp',
+    'emotion|严肃': 'assets/thumbs/emo-serious.webp',
+    'emotion|专注': 'assets/thumbs/emo-focused.webp',
+    'emotion|好奇': 'assets/thumbs/emo-curious.webp',
+    'emotion|惊讶': 'assets/thumbs/emo-surprised.webp',
+    'emotion|悲伤': 'assets/thumbs/emo-sad.webp',
+    'emotion|含泪': 'assets/thumbs/emo-teary.webp',
+    'emotion|愤怒': 'assets/thumbs/emo-angry.webp',
+    'emotion|紧张': 'assets/thumbs/emo-nervous.webp',
+    'gaze|随表情': 'assets/thumbs/gaze-auto.webp',
+    'gaze|看向镜头': 'assets/thumbs/gaze-camera.webp',
+    'gaze|看向画面左侧': 'assets/thumbs/gaze-left.webp',
+    'gaze|看向画面右侧': 'assets/thumbs/gaze-right.webp',
+    'gaze|微微垂眸': 'assets/thumbs/gaze-down.webp',
+    'gaze|闭眼': 'assets/thumbs/gaze-closed.webp'
   };
 
-  const BODY_SVGS = {
-    '纤瘦': '<svg viewBox="0 0 100 84" fill="none"><path d="M50 8C46.5 8 44.5 11.5 44.5 15C44.5 17.5 45.8 19.5 47.2 20.5L40 25L37 42L41.5 42L43.5 31L45 48L43.5 78H47.5L50 56L52.5 78H56.5L55 48L56.5 31L58.5 42L63 42L60 25L52.8 20.5C54.2 19.5 55.5 17.5 55.5 15C55.5 11.5 53.5 8 50 8Z" fill="var(--art-ink)"/></svg>',
-    '苗条': '<svg viewBox="0 0 100 84" fill="none"><path d="M50 8C46 8 44 11.5 44 15C44 17.5 45.5 19.5 47 20.5L38 25L35 43L40.5 43L42.5 32L43.5 48L41.5 78H46.5L50 56L53.5 78H58.5L56.5 48L57.5 32L59.5 43L65 43L62 25L53 20.5C54.5 19.5 56 17.5 56 15C56 11.5 54 8 50 8Z" fill="var(--art-ink)"/></svg>',
-    '普通': '<svg viewBox="0 0 100 84" fill="none"><path d="M50 8C45.5 8 43 11.5 43 15C43 17.5 44.8 19.5 46.5 20.5L36 26L33 45L39 45L41.5 33L42 49L40.5 78H46.5L50 55L53.5 78H59.5L58 49L58.5 33L61 45L67 45L64 26L53.5 20.5C55.2 19.5 57 17.5 57 15C57 11.5 54.5 8 50 8Z" fill="var(--art-ink)"/></svg>',
-    '丰满': '<svg viewBox="0 0 100 84" fill="none"><path d="M50 8C46 8 44 11.5 44 15C44 17.5 45.5 19.5 47 20.5L37 25C34 29 33 36 33 43H38L40 33C38.5 35.5 39 39 42 41.5C43 43 43 45 41.5 47.5C37.5 51 37 56.5 39 60.5L40 78H46.5L50 57L53.5 78H60L61 60.5C63 56.5 62.5 51 58.5 47.5C57 45 57 43 58 41.5C61 39 61.5 35.5 60 33L62 43H67C67 36 66 29 63 25L53 20.5C54.5 19.5 56 17.5 56 15C56 11.5 54 8 50 8Z" fill="var(--art-ink)"/></svg>',
-    '肌肉': '<svg viewBox="0 0 100 84" fill="none"><path d="M50 8C45.5 8 43 11.5 43 15C43 17.5 44.5 19.5 46 20.5L30 26L27 45L35 45L39.5 34L41.5 48L38 78H46.5L50 53L53.5 78H62L58.5 48L60.5 34L65 45L73 45L70 26L54 20.5C55.5 19.5 57 17.5 57 15C57 11.5 54.5 8 50 8Z" fill="var(--art-ink)"/></svg>',
-    '微胖': '<svg viewBox="0 0 100 84" fill="none"><path d="M50 8C44.5 8 42 11.5 42 15C42 18.5 44.5 20.5 46.5 21.5L34 27C30 33 30 41 32 46.5H38L39 36.5C37 44 37 51 39 54.5L39 78H47.5L50 57L52.5 78H61L61 54.5C63 51 63 44 61 36.5L62 46.5H68C70 41 70 33 66 27L53.5 21.5C55.5 20.5 58 18.5 58 15C58 11.5 55.5 8 50 8Z" fill="var(--art-ink)"/></svg>'
-  };
-
-  function skinToneSvg(id, light, mid, dark) {
-    return `<svg viewBox="0 0 120 68" preserveAspectRatio="xMidYMid slice" fill="none"><defs><radialGradient id="${id}" cx="35%" cy="32%" r="72%"><stop offset="0%" stop-color="${light}"/><stop offset="60%" stop-color="${mid}"/><stop offset="100%" stop-color="${dark}"/></radialGradient></defs><rect width="120" height="68" fill="url(#${id})"/><ellipse cx="44" cy="24" rx="22" ry="10" fill="#fff" opacity="0.18"/></svg>`;
-  }
-  const SKIN_TONE_SVGS = {
-    '白皙': skinToneSvg('st1', '#fcf0e8', '#f5decb', '#e2c1ab'),
-    '浅色': skinToneSvg('st2', '#f7e1d0', '#eac6ab', '#d3a688'),
-    '自然': skinToneSvg('st3', '#ebd0b8', '#d8ae8c', '#be8e6a'),
-    '小麦色': skinToneSvg('st4', '#d8ae86', '#bd8a60', '#9b6b46'),
-    '深色': skinToneSvg('st5', '#9e7054', '#7a5038', '#563522')
-  };
-
-  const SKIN_STATE_SVGS = {
-    '自然半哑光': '<svg viewBox="0 0 120 68" preserveAspectRatio="xMidYMid slice" fill="none"><defs><radialGradient id="sk1" cx="35%" cy="32%" r="70%"><stop offset="0%" stop-color="#f2d6c1"/><stop offset="65%" stop-color="#dfb89b"/><stop offset="100%" stop-color="#c99d7e"/></radialGradient></defs><rect width="120" height="68" fill="url(#sk1)"/><ellipse cx="44" cy="24" rx="20" ry="9" fill="#fff" opacity="0.15"/></svg>',
-    '运动后微汗': '<svg viewBox="0 0 120 68" preserveAspectRatio="xMidYMid slice" fill="none"><defs><radialGradient id="sk2" cx="35%" cy="30%" r="72%"><stop offset="0%" stop-color="#f4d5be"/><stop offset="60%" stop-color="#dca988"/><stop offset="100%" stop-color="#c38e6d"/></radialGradient></defs><rect width="120" height="68" fill="url(#sk2)"/><ellipse cx="50" cy="26" rx="24" ry="11" fill="#fff" opacity="0.28"/><circle cx="34" cy="22" r="2.2" fill="#fff" opacity="0.88"/><circle cx="46" cy="16" r="1.6" fill="#fff" opacity="0.82"/><circle cx="68" cy="31" r="2.4" fill="#fff" opacity="0.82"/><circle cx="80" cy="20" r="1.7" fill="#fff" opacity="0.78"/></svg>',
-    '雨后湿润': '<svg viewBox="0 0 120 68" preserveAspectRatio="xMidYMid slice" fill="none"><defs><linearGradient id="sk3" x1="15" y1="6" x2="105" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f6e0cf"/><stop offset="45%" stop-color="#d7ae92"/><stop offset="100%" stop-color="#b88d71"/></linearGradient></defs><rect width="120" height="68" fill="url(#sk3)"/><path d="M24 20C44 14 68 18 92 31" stroke="#fff" stroke-width="5.5" stroke-linecap="round" opacity="0.34"/><circle cx="38" cy="35" r="3.4" fill="#fff" opacity="0.6"/><circle cx="78" cy="24" r="2.8" fill="#fff" opacity="0.56"/><path d="M62 38C62 38 66 44 66 47C66 49 64.2 51 62 51C59.8 51 58 49 58 47C58 44 62 38 62 38Z" fill="#fff" opacity="0.74"/></svg>',
-    '轻薄底妆': '<svg viewBox="0 0 120 68" preserveAspectRatio="xMidYMid slice" fill="none"><defs><radialGradient id="sk4" cx="38%" cy="34%" r="68%"><stop offset="0%" stop-color="#f9e6d8"/><stop offset="65%" stop-color="#ecd0bc"/><stop offset="100%" stop-color="#dbb69d"/></radialGradient></defs><rect width="120" height="68" fill="url(#sk4)"/><ellipse cx="52" cy="27" rx="30" ry="14" fill="#fff" opacity="0.26"/></svg>'
-  };
-
-  const HAIR_SVGS = {
-    '长直发': '<svg viewBox="0 0 100 84" fill="none"><path d="M31 84C32 72 39 66 50 66C61 66 68 72 69 84" fill="var(--art-soft)"/><path d="M32 28C32 14 40 9 50 9C60 9 68 14 68 28L70 76H30L32 28Z" fill="var(--art-ink)"/><path d="M40 18L39 72M50 14V72M60 18L61 72" stroke="var(--art-mid)" stroke-width="1.1" opacity="0.45"/></svg>',
-    '大波浪卷': '<svg viewBox="0 0 100 84" fill="none"><path d="M31 84C32 72 39 66 50 66C61 66 68 72 69 84" fill="var(--art-soft)"/><path d="M33 28C33 14 40 9 50 9C60 9 67 14 67 28C73 38 65 46 71 56C75 64 67 73 64 78H36C33 73 25 64 29 56C35 46 27 38 33 28Z" fill="var(--art-ink)"/><path d="M39 33C44 40 37 50 42 59M61 33C56 40 63 50 58 59" stroke="var(--art-mid)" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/></svg>',
-    '羊毛卷': '<svg viewBox="0 0 100 84" fill="none"><path d="M31 84C32 72 39 66 50 66C61 66 68 72 69 84" fill="var(--art-soft)"/><path d="M31 26C27 18 35 11 43 11C47 7 53 7 57 11C65 11 73 18 69 26C75 32 73 40 69 45C75 51 73 60 67 65C71 71 65 77 57 76C53 80 47 80 43 76C35 77 29 71 33 65C27 60 25 51 31 45C27 40 25 32 31 26Z" fill="var(--art-ink)"/></svg>',
-    '双马尾': '<svg viewBox="0 0 100 84" fill="none"><path d="M33 84C34 72 40 66 50 66C60 66 66 72 67 84" fill="var(--art-soft)"/><circle cx="50" cy="28" r="15" fill="var(--art-ink)"/><path d="M35 26C25 30 21 47 25 69L33 66C31 50 33 40 38 35Z" fill="var(--art-ink)"/><path d="M65 26C75 30 79 47 75 69L67 66C69 50 67 40 62 35Z" fill="var(--art-ink)"/></svg>',
-    '齐肩短发': '<svg viewBox="0 0 100 84" fill="none"><path d="M31 84C32 72 39 66 50 66C61 66 68 72 69 84" fill="var(--art-soft)"/><path d="M32 30C32 14 40 10 50 10C60 10 68 14 68 30L71 58C64 62 36 62 29 58L32 30Z" fill="var(--art-ink)"/></svg>',
-    '波波头': '<svg viewBox="0 0 100 84" fill="none"><path d="M31 84C32 72 39 66 50 66C61 66 68 72 69 84" fill="var(--art-soft)"/><rect x="44" y="48" width="12" height="22" fill="var(--art-soft)"/><path d="M31 30C31 14 39 10 50 10C61 10 69 14 69 30L70 50H30L31 30Z" fill="var(--art-ink)"/></svg>',
-    '寸头': '<svg viewBox="0 0 100 84" fill="none"><path d="M29 84C31 71 39 65 50 65C61 65 69 71 71 84" fill="var(--art-soft)"/><rect x="43" y="46" width="14" height="21" fill="var(--art-soft)"/><ellipse cx="50" cy="31" rx="14.5" ry="17.5" fill="var(--art-soft)"/><path d="M35.5 29C35.5 17 41 12.5 50 12.5C59 12.5 64.5 17 64.5 29C61 36 56.5 39 50 39C43.5 39 39 36 35.5 29Z" fill="var(--art-ink)"/></svg>',
-    '高马尾': '<svg viewBox="0 0 100 84" fill="none"><path d="M31 84C32 72 39 66 50 66C61 66 68 72 69 84" fill="var(--art-soft)"/><rect x="44" y="47" width="12" height="22" fill="var(--art-soft)"/><circle cx="50" cy="32" r="14.5" fill="var(--art-ink)"/><path d="M50 16C61 14 68 30 64 62L55 60C57 44 55 29 48 22Z" fill="var(--art-ink)"/></svg>',
-    '丸子头': '<svg viewBox="0 0 100 84" fill="none"><path d="M31 84C32 72 39 66 50 66C61 66 68 72 69 84" fill="var(--art-soft)"/><rect x="44" y="48" width="12" height="22" fill="var(--art-soft)"/><circle cx="50" cy="34" r="14.5" fill="var(--art-ink)"/><circle cx="50" cy="14" r="8.5" fill="var(--art-ink)"/></svg>',
-    '编发': '<svg viewBox="0 0 100 84" fill="none"><path d="M31 84C32 72 39 66 50 66C61 66 68 72 69 84" fill="var(--art-soft)"/><circle cx="50" cy="28" r="14.5" fill="var(--art-ink)"/><ellipse cx="50" cy="45" rx="6" ry="4.6" fill="var(--art-ink)" stroke="var(--art-mid)" stroke-width="1"/><ellipse cx="50" cy="53" rx="5.5" ry="4.4" fill="var(--art-ink)" stroke="var(--art-mid)" stroke-width="1"/><ellipse cx="50" cy="61" rx="4.6" ry="4" fill="var(--art-ink)" stroke="var(--art-mid)" stroke-width="1"/><path d="M46.5 66L50 77L53.5 66Z" fill="var(--art-ink)"/></svg>'
-  };
-
-  function hairColorSvg(id, base, hi, lo) {
-    return `<svg viewBox="0 0 100 84" fill="none"><defs><linearGradient id="${id}" x1="15" y1="0" x2="85" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="${lo}"/><stop offset="35%" stop-color="${base}"/><stop offset="52%" stop-color="${hi}"/><stop offset="72%" stop-color="${base}"/><stop offset="100%" stop-color="${lo}"/></linearGradient></defs><path d="M24 6C34 18 31 42 24 78H76C69 42 66 18 76 6H24Z" fill="url(#${id})"/><path d="M36 8C41 31 38 56 33 76M50 8C52 33 51 56 50 76M64 8C59 31 62 56 67 76" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2"/><path d="M28 38C41 34 59 34 72 38" stroke="#ffffff" stroke-opacity="0.34" stroke-width="4.5" stroke-linecap="round"/></svg>`;
-  }
-  const HAIR_COLOR_SVGS = {
-    '黑色': hairColorSvg('hc1', '#1e2024', '#4d525c', '#111214'),
-    '深棕': hairColorSvg('hc2', '#4f3524', '#865f44', '#2e1e13'),
-    '金色': hairColorSvg('hc3', '#d7b165', '#f5dfa8', '#a6823b'),
-    '红色': hairColorSvg('hc4', '#9e3828', '#d46652', '#681f15'),
-    '银灰': hairColorSvg('hc5', '#a5aab4', '#dfe3ea', '#747a86'),
-    '白色': hairColorSvg('hc6', '#e6e8ec', '#ffffff', '#c5c9d2')
-  };
-
-  const OUTFIT_SVGS = {
-    'T 恤牛仔裤': '<svg viewBox="0 0 100 84" fill="none"><path d="M38 9C44 13.5 56 13.5 62 9L74 14.5L79 29L68 32L65 24V44H35V24L32 32L21 29L26 14.5L38 9Z" fill="#fafafa" stroke="#a8a69e" stroke-width="1.2"/><path d="M36 44H64L67 79H54L50 58L46 79H33L36 44Z" fill="#4f6d8c"/></svg>',
-    '连帽卫衣': '<svg viewBox="0 0 100 84" fill="none"><path d="M40 7C45 4.5 55 4.5 60 7L63 14.5H37L40 7Z" fill="#6b7268"/><path d="M37 14.5L23 21L19 48H28L32 30V53H68V30L72 48H81L77 21L63 14.5H37Z" fill="#828a7e"/><rect x="38" y="37" width="24" height="10" rx="3.2" fill="#6f776c"/><path d="M36 53H64L66 79H54L50 61L46 79H34L36 53Z" fill="#3a3d39"/></svg>',
-    '针织毛衣': '<svg viewBox="0 0 100 84" fill="none"><path d="M39 10C44 14.5 56 14.5 61 10L75 16.5L80 48H71L67 29V51H33V29L29 48H20L25 16.5L39 10Z" fill="#c9b79c"/><path d="M35 23H65M35 32H65M35 41H65" stroke="#b39f82" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M36 51H64L65 79H54L50 60L46 79H35L36 51Z" fill="#4a4640"/></svg>',
-    '牛仔外套': '<svg viewBox="0 0 100 84" fill="none"><path d="M38 10L50 16L62 10L75 16L80 47H71L67 29V50H33V29L29 47H20L25 16L38 10Z" fill="#516c8d"/><path d="M50 16V50" stroke="#364b65" stroke-width="1.2"/><rect x="36.5" y="26" width="9.5" height="7.5" stroke="#7c96b5" stroke-width="1.1"/><rect x="54" y="26" width="9.5" height="7.5" stroke="#7c96b5" stroke-width="1.1"/><path d="M36 50H64L66 79H54L50 60L46 79H34L36 50Z" fill="#33363b"/></svg>',
-    '衬衫长裤': '<svg viewBox="0 0 100 84" fill="none"><path d="M40 9L50 16L60 9L74 15L79 45H71L66 27V46H34V27L29 45H21L26 15L40 9Z" fill="#ffffff" stroke="#b9b8b0" stroke-width="1.2"/><path d="M50 16V46" stroke="#c8c7bf" stroke-width="1.2"/><path d="M35 46H65L67 79H54L50 58L46 79H33L35 46Z" fill="#35393e"/></svg>',
-    '西装套装': '<svg viewBox="0 0 100 84" fill="none"><path d="M38 9L50 28L62 9L76 15L80 50H71L67 29V54H33V29L29 50H20L24 15L38 9Z" fill="#2b2e33"/><path d="M41 10L50 26L59 10H41Z" fill="#f5f5f2"/><path d="M36 54H64L66 79H54L50 60L46 79H34L36 54Z" fill="#2b2e33"/></svg>',
-    '风衣': '<svg viewBox="0 0 100 84" fill="none"><path d="M39 9L50 20L61 9L75 15L81 49H72L67 29L72 76H28L33 29L28 49H19L25 15L39 9Z" fill="#c7b293"/><rect x="31" y="42" width="38" height="3.8" fill="#a8906e"/><path d="M50 20V76" stroke="#a8906e" stroke-width="1.2"/></svg>',
-    '连衣裙': '<svg viewBox="0 0 100 84" fill="none"><path d="M40 10C44 16.5 56 16.5 60 10L67 16L62 38L76 76H24L38 38L33 16L40 10Z" fill="#7c5659"/><path d="M38 38H62" stroke="#5d3f41" stroke-width="1.2"/></svg>',
-    '旗袍': '<svg viewBox="0 0 100 84" fill="none"><rect x="43" y="7" width="14" height="5" rx="2" fill="#4f6d63"/><path d="M37 12H63L69 19L64 27L60 40L64 76H36L40 40L36 27L31 19L37 12Z" fill="#4f6d63"/><path d="M44 13C52 15 57 19 57 26" stroke="#c8b88a" stroke-width="1.3" stroke-linecap="round"/><path d="M62 61V76" stroke="var(--stage)" stroke-width="2.2"/></svg>',
-    '羽绒服': '<svg viewBox="0 0 100 84" fill="none"><path d="M38 9H62L77 18L81 49H70L67 33V55H33V33L30 49H19L23 18L38 9Z" fill="#4c5560"/><path d="M33 23H67M33 33H67M33 43H67" stroke="#373e47" stroke-width="1.4"/><path d="M36 55H64L65 79H54L50 61L46 79H35L36 55Z" fill="#2e3136"/></svg>'
-  };
-
-  function dualEyeColorSvg(id, outer, inner) {
-    return `<svg viewBox="0 0 100 68" preserveAspectRatio="xMidYMid slice" fill="none"><defs><radialGradient id="${id}" cx="50%" cy="50%" r="50%"><stop offset="30%" stop-color="${inner}"/><stop offset="82%" stop-color="${outer}"/><stop offset="100%" stop-color="#191a1d"/></radialGradient></defs><rect width="100" height="68" fill="var(--art-skin-bg)"/><path d="M12 21C19 17 33 17 42 21" stroke="var(--art-mid)" stroke-width="1.7" stroke-linecap="round"/><path d="M58 21C67 17 81 17 88 21" stroke="var(--art-mid)" stroke-width="1.7" stroke-linecap="round"/><path d="M11 36C18 26.5 36 26.5 44 36C36 45 18 45 11 36Z" fill="#fcfcfa" stroke="#6b584b" stroke-width="1.3"/><circle cx="27.5" cy="36" r="7" fill="url(#${id})"/><circle cx="27.5" cy="36" r="2.9" fill="#121316"/><circle cx="25.2" cy="33.8" r="1.4" fill="#ffffff" opacity="0.92"/><path d="M11 36C18 26 36 26 44 36" stroke="#322823" stroke-width="1.9" stroke-linecap="round"/><path d="M56 36C64 26.5 82 26.5 89 36C82 45 64 45 56 36Z" fill="#fcfcfa" stroke="#6b584b" stroke-width="1.3"/><circle cx="72.5" cy="36" r="7" fill="url(#${id})"/><circle cx="72.5" cy="36" r="2.9" fill="#121316"/><circle cx="70.2" cy="33.8" r="1.4" fill="#ffffff" opacity="0.92"/><path d="M56 36C64 26 82 26 89 36" stroke="#322823" stroke-width="1.9" stroke-linecap="round"/></svg>`;
-  }
-  const EYE_COLOR_SVGS = {
-    '深棕色': dualEyeColorSvg('ec1', '#3b2416', '#744a2e'),
-    '黑色': dualEyeColorSvg('ec2', '#17181b', '#363942'),
-    '琥珀色': dualEyeColorSvg('ec3', '#9d6223', '#e2b458'),
-    '灰蓝色': dualEyeColorSvg('ec4', '#496a82', '#92b8d2'),
-    '翠绿色': dualEyeColorSvg('ec5', '#2e694d', '#6eb68b'),
-    '浅灰色': dualEyeColorSvg('ec6', '#6b737e', '#b7bec9'),
-    '紫罗兰': dualEyeColorSvg('ec7', '#5c4989', '#a28dd7')
-  };
-
-  const ANGLE_SVGS = {
-    '四分之三（左）': '<svg viewBox="0 0 100 84" fill="none"><path d="M24 84C26 64 37 56 52 56C67 56 76 64 78 84" fill="var(--art-mid)"/><path d="M44 47H57L56 59H45L44 47Z" fill="var(--art-soft)"/><ellipse cx="49" cy="30" rx="13" ry="16" fill="var(--art-face)" stroke="var(--art-stroke)" stroke-width="1.2"/><path d="M41 16C36 24 36 37 41 44" stroke="var(--art-ink)" stroke-width="1.6" stroke-linecap="round"/><path d="M29 30L22 30M25 27L22 30L25 33" stroke="var(--art-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    '正面': '<svg viewBox="0 0 100 84" fill="none"><path d="M22 84C24 64 35 56 50 56C65 56 76 64 78 84" fill="var(--art-mid)"/><path d="M43 47H57L56 59H44L43 47Z" fill="var(--art-soft)"/><ellipse cx="50" cy="30" rx="14" ry="16" fill="var(--art-face)" stroke="var(--art-stroke)" stroke-width="1.2"/><path d="M50 15V45M37 30H63" stroke="var(--art-mid)" stroke-width="1.1" stroke-dasharray="2 2"/><circle cx="50" cy="30" r="2.2" fill="var(--art-ink)"/></svg>',
-    '四分之三（右）': '<svg viewBox="0 0 100 84" fill="none"><path d="M22 84C24 64 33 56 48 56C63 56 74 64 76 84" fill="var(--art-mid)"/><path d="M43 47H56L55 59H44L43 47Z" fill="var(--art-soft)"/><ellipse cx="51" cy="30" rx="13" ry="16" fill="var(--art-face)" stroke="var(--art-stroke)" stroke-width="1.2"/><path d="M59 16C64 24 64 37 59 44" stroke="var(--art-ink)" stroke-width="1.6" stroke-linecap="round"/><path d="M71 30L78 30M75 27L78 30L75 33" stroke="var(--art-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-  };
-
-  function emoSvg({ bl, br, el, er, mouth, blush = false, tear = false }) {
-    return `<svg viewBox="0 0 100 84" fill="none"><ellipse cx="50" cy="43" rx="28" ry="32" fill="var(--art-face)" stroke="var(--art-stroke)" stroke-width="1.4"/>${blush ? '<ellipse cx="33" cy="49" rx="6" ry="3.4" fill="#e89a92" opacity="0.42"/><ellipse cx="67" cy="49" rx="6" ry="3.4" fill="#e89a92" opacity="0.42"/>' : ''}<path d="${bl}" stroke="var(--art-ink)" stroke-width="2" stroke-linecap="round"/><path d="${br}" stroke="var(--art-ink)" stroke-width="2" stroke-linecap="round"/>${el}${er}${tear ? '<path d="M36 44C36 44 39 48.5 39 50.5C39 52 37.7 53 36 53C34.3 53 33 52 33 50.5C33 48.5 36 44 36 44Z" fill="#78b4e8"/>' : ''}<path d="${mouth}" stroke="var(--art-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
-  }
-  const E_NORM_L = '<circle cx="39" cy="40" r="2.5" fill="var(--art-ink)"/>';
-  const E_NORM_R = '<circle cx="61" cy="40" r="2.5" fill="var(--art-ink)"/>';
-  const E_SMILE_L = '<path d="M34 41C36.5 37.8 41.5 37.8 44 41" stroke="var(--art-ink)" stroke-width="2" stroke-linecap="round"/>';
-  const E_SMILE_R = '<path d="M56 41C58.5 37.8 63.5 37.8 66 41" stroke="var(--art-ink)" stroke-width="2" stroke-linecap="round"/>';
-  const E_WIDE_L = '<circle cx="39" cy="40" r="4" stroke="var(--art-ink)" stroke-width="1.6" fill="var(--surface)"/><circle cx="39" cy="40" r="1.8" fill="var(--art-ink)"/>';
-  const E_WIDE_R = '<circle cx="61" cy="40" r="4" stroke="var(--art-ink)" stroke-width="1.6" fill="var(--surface)"/><circle cx="61" cy="40" r="1.8" fill="var(--art-ink)"/>';
-  const E_NARROW_L = '<path d="M34 40H44" stroke="var(--art-ink)" stroke-width="2" stroke-linecap="round"/><circle cx="39" cy="41.4" r="1.8" fill="var(--art-ink)"/>';
-  const E_NARROW_R = '<path d="M56 40H66" stroke="var(--art-ink)" stroke-width="2" stroke-linecap="round"/><circle cx="61" cy="41.4" r="1.8" fill="var(--art-ink)"/>';
-
-  const EMO_SVGS = {
-    '平静': emoSvg({ bl: 'M33 31H44', br: 'M56 31H67', el: E_NORM_L, er: E_NORM_R, mouth: 'M43 57H57' }),
-    '淡淡微笑': emoSvg({ bl: 'M33 30C37 28 41 28 44 30', br: 'M56 30C59 28 63 28 67 30', el: E_NORM_L, er: E_NORM_R, mouth: 'M41 55C46 60 54 60 59 55', blush: true }),
-    '大笑': emoSvg({ bl: 'M32 28C36 25 41 25 44 28', br: 'M56 28C59 25 64 25 68 28', el: E_SMILE_L, er: E_SMILE_R, mouth: 'M38 53C43 65 57 65 62 53Z', blush: true }),
-    '自信': emoSvg({ bl: 'M33 30L44 31', br: 'M56 31L67 30', el: E_NARROW_L, er: E_NARROW_R, mouth: 'M42 56C47 59 54 59 59 54' }),
-    '温柔': emoSvg({ bl: 'M33 31C37 28 41 28 44 30', br: 'M56 30C59 28 63 28 67 31', el: E_SMILE_L, er: E_SMILE_R, mouth: 'M43 56C47 59 53 59 57 56', blush: true }),
-    '俏皮': emoSvg({ bl: 'M33 31H44', br: 'M56 28C60 25 64 25 68 28', el: E_NORM_L, er: E_SMILE_R, mouth: 'M42 55C47 60 54 60 60 54', blush: true }),
-    '坏笑': emoSvg({ bl: 'M33 32L44 30', br: 'M56 29C60 26 64 27 67 30', el: E_NARROW_L, er: E_NARROW_R, mouth: 'M42 57C49 58 56 56 61 52' }),
-    '冰冷': emoSvg({ bl: 'M33 32H44', br: 'M56 32H67', el: E_NARROW_L, er: E_NARROW_R, mouth: 'M43 58H57' }),
-    '严肃': emoSvg({ bl: 'M33 31L44 33', br: 'M56 33L67 31', el: E_NORM_L, er: E_NORM_R, mouth: 'M42 58H58' }),
-    '专注': emoSvg({ bl: 'M33 32L44 33.5', br: 'M56 33.5L67 32', el: E_NARROW_L, er: E_NARROW_R, mouth: 'M43 57H57' }),
-    '好奇': emoSvg({ bl: 'M33 28C37 25 41 25 44 28', br: 'M56 28C59 25 63 25 67 28', el: E_WIDE_L, er: E_WIDE_R, mouth: 'M44 57C48 56 52 56 56 57' }),
-    '惊讶': emoSvg({ bl: 'M32 26C36 22 41 22 44 26', br: 'M56 26C59 22 64 22 68 26', el: E_WIDE_L, er: E_WIDE_R, mouth: 'M46 56C46 52.5 54 52.5 54 56C54 60.5 46 60.5 46 56Z' }),
-    '悲伤': emoSvg({ bl: 'M33 34L44 29', br: 'M56 29L67 34', el: E_NORM_L, er: E_NORM_R, mouth: 'M42 60C46 55 54 55 58 60' }),
-    '含泪': emoSvg({ bl: 'M33 34L44 28', br: 'M56 28L67 34', el: E_WIDE_L, er: E_WIDE_R, mouth: 'M43 59C47 56 53 56 57 59', tear: true }),
-    '愤怒': emoSvg({ bl: 'M33 28L45 35', br: 'M67 28L55 35', el: E_NARROW_L, er: E_NARROW_R, mouth: 'M41 59C46 56 54 56 59 59' }),
-    '紧张': emoSvg({ bl: 'M33 32L44 30', br: 'M56 30L67 32', el: E_WIDE_L, er: E_WIDE_R, mouth: 'M42 57C45 55 47.5 59 50 57C52.5 55 55 59 58 57' })
-  };
-
-  function gazeSvg(mode) {
-    if (mode === '闭眼') {
-      return '<svg viewBox="0 0 100 68" fill="none"><path d="M15 34C21 42 38 42 44 34" stroke="var(--art-ink)" stroke-width="2.2" stroke-linecap="round"/><path d="M56 34C62 42 79 42 85 34" stroke="var(--art-ink)" stroke-width="2.2" stroke-linecap="round"/><path d="M21 40L19 43M29.5 42V45M38 40L40 43M62 40L60 43M70.5 42V45M79 40L81 43" stroke="var(--art-mid)" stroke-width="1.2" stroke-linecap="round"/></svg>';
-    }
-    if (mode === '随表情') {
-      return '<svg viewBox="0 0 100 68" fill="none"><path d="M14 34C20 25 38 25 44 34C38 43 20 43 14 34Z" fill="var(--art-face)" stroke="var(--art-mid)" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M56 34C62 25 80 25 86 34C80 43 62 43 56 34Z" fill="var(--art-face)" stroke="var(--art-mid)" stroke-width="1.6" stroke-dasharray="3 2"/><circle cx="29" cy="34" r="4.6" fill="var(--art-mid)"/><circle cx="71" cy="34" r="4.6" fill="var(--art-mid)"/></svg>';
-    }
-    const pos = {
-      '看向镜头': [29, 34, 71, 34],
-      '看向画面左侧': [23, 34, 65, 34],
-      '看向画面右侧': [35, 34, 77, 34],
-      '微微垂眸': [29, 38, 71, 38]
-    }[mode] || [29, 34, 71, 34];
-    const lid = mode === '微微垂眸'
-      ? '<path d="M14 32C20 27 38 27 44 32" stroke="var(--art-ink)" stroke-width="2" stroke-linecap="round"/><path d="M56 32C62 27 80 27 86 32" stroke="var(--art-ink)" stroke-width="2" stroke-linecap="round"/>'
-      : '';
-    return `<svg viewBox="0 0 100 68" fill="none"><path d="M14 34C20 24 38 24 44 34C38 44 20 44 14 34Z" fill="var(--art-face)" stroke="var(--art-ink)" stroke-width="1.6"/><path d="M56 34C62 24 80 24 86 34C80 44 62 44 56 34Z" fill="var(--art-face)" stroke="var(--art-ink)" stroke-width="1.6"/><circle cx="${pos[0]}" cy="${pos[1]}" r="5.2" fill="var(--art-ink)"/><circle cx="${pos[0] - 1.6}" cy="${pos[1] - 1.6}" r="1.4" fill="var(--art-face)"/><circle cx="${pos[2]}" cy="${pos[3]}" r="5.2" fill="var(--art-ink)"/><circle cx="${pos[2] - 1.6}" cy="${pos[3] - 1.6}" r="1.4" fill="var(--art-face)"/>${lid}</svg>`;
+  function thumbHtml(key, val, eager = false) {
+    const src = PHOTO_THUMBS[key + '|' + val];
+    return src ? `<img src="${src}?${THUMB_VER}" alt="" ${eager ? '' : 'loading="lazy" '}decoding="async">` : '';
   }
 
   const FIELD_MAP = Object.create(null);
@@ -321,9 +266,9 @@
     const skinDetails = FIELD_MAP.skinDetail.options;
     const customStyleVal = styles.includes(state.photoStyle) ? '' : state.photoStyle;
 
-    const styleCards = styles.map((s) => `<button type="button" class="vcard" data-key="photoStyle" data-val="${esc(s)}" aria-pressed="${!customOpen.photoStyle && state.photoStyle === s}"><span class="vcard-media">${STYLE_SVGS[s] || ''}</span><span class="vcard-footer">${esc(s)}</span></button>`).join('') + customCardHtml('photoStyle', Boolean(customStyleVal));
-    const bodyCards = bodies.map((b) => `<button type="button" class="vcard" data-toggle-key="bodyType" data-val="${esc(b)}" aria-pressed="${state.bodyType === b}"><span class="vcard-media">${BODY_SVGS[b] || ''}</span><span class="vcard-footer">${esc(b)}</span></button>`).join('');
-    const toneCards = skinTones.map((t) => `<button type="button" class="vcard" data-toggle-key="skinTone" data-val="${esc(t)}" aria-pressed="${state.skinTone === t}"><span class="vcard-media compact">${SKIN_TONE_SVGS[t] || ''}</span><span class="vcard-footer">${esc(t)}</span></button>`).join('');
+    const styleCards = styles.map((s) => `<button type="button" class="vcard" data-key="photoStyle" data-val="${esc(s)}" aria-pressed="${!customOpen.photoStyle && state.photoStyle === s}"><span class="vcard-media">${thumbHtml('photoStyle', s, true)}</span><span class="vcard-footer">${esc(s)}</span></button>`).join('') + customCardHtml('photoStyle', Boolean(customStyleVal));
+    const bodyCards = bodies.map((b) => `<button type="button" class="vcard" data-toggle-key="bodyType" data-val="${esc(b)}" aria-pressed="${state.bodyType === b}"><span class="vcard-media">${thumbHtml('bodyType', b, true)}</span><span class="vcard-footer">${esc(b)}</span></button>`).join('');
+    const toneCards = skinTones.map((t) => `<button type="button" class="vcard" data-toggle-key="skinTone" data-val="${esc(t)}" aria-pressed="${state.skinTone === t}"><span class="vcard-media compact">${thumbHtml('skinTone', t)}</span><span class="vcard-footer">${esc(t)}</span></button>`).join('');
 
     let html = `
       <div class="section">
@@ -360,7 +305,7 @@
     `;
 
     if (isPhoto()) {
-      const stateCards = skinStates.map((st) => `<button type="button" class="vcard" data-key="skinState" data-val="${esc(st)}" aria-pressed="${state.skinState === st}"><span class="vcard-media compact">${SKIN_STATE_SVGS[st] || ''}</span><span class="vcard-footer">${esc(st)}</span></button>`).join('');
+      const stateCards = skinStates.map((st) => `<button type="button" class="vcard" data-key="skinState" data-val="${esc(st)}" aria-pressed="${state.skinState === st}"><span class="vcard-media compact">${thumbHtml('skinState', st)}</span><span class="vcard-footer">${esc(st)}</span></button>`).join('');
       html += `
         <div class="section">
           <div class="section-head"><span class="section-title">皮肤状态</span></div>
@@ -389,11 +334,11 @@
     const customOutfitVal = outfits.includes(state.outfit) || state.outfit === defaults.outfit ? '' : state.outfit;
     const customEyeVal = eyeColors.includes(state.eyeColor) ? '' : state.eyeColor;
 
-    const hairCards = hairs.map((h) => `<button type="button" class="vcard" data-toggle-key="hairStyle" data-val="${esc(h)}" aria-pressed="${!customOpen.hairStyle && state.hairStyle === h}"><span class="vcard-media">${HAIR_SVGS[h] || ''}</span><span class="vcard-footer">${esc(h)}</span></button>`).join('') + customCardHtml('hairStyle', Boolean(customHairVal));
-    const hairColorCards = hairColors.map((c) => `<button type="button" class="vcard" data-toggle-key="hairColor" data-val="${esc(c)}" aria-pressed="${state.hairColor === c}"><span class="vcard-media">${HAIR_COLOR_SVGS[c] || ''}</span><span class="vcard-footer">${esc(c)}</span></button>`).join('');
-    const outfitCards = outfits.map((o) => `<button type="button" class="vcard" data-toggle-key="outfit" data-val="${esc(o)}" aria-pressed="${!customOpen.outfit && state.outfit === o}"><span class="vcard-media">${OUTFIT_SVGS[o] || ''}</span><span class="vcard-footer">${esc(o)}</span></button>`).join('') + customCardHtml('outfit', Boolean(customOutfitVal));
-    const eyeCards = eyeColors.map((ec) => `<button type="button" class="vcard" data-toggle-key="eyeColor" data-val="${esc(ec)}" aria-pressed="${!customOpen.eyeColor && state.eyeColor === ec}"><span class="vcard-media compact">${EYE_COLOR_SVGS[ec] || ''}</span><span class="vcard-footer">${esc(ec)}</span></button>`).join('') + customCardHtml('eyeColor', Boolean(customEyeVal));
-    const angleCards = angles.map((a) => `<button type="button" class="vcard" data-key="portraitAngle" data-val="${esc(a)}" aria-pressed="${state.portraitAngle === a}"><span class="vcard-media">${ANGLE_SVGS[a] || ''}</span><span class="vcard-footer">${esc(a)}</span></button>`).join('');
+    const hairCards = hairs.map((h) => `<button type="button" class="vcard" data-toggle-key="hairStyle" data-val="${esc(h)}" aria-pressed="${!customOpen.hairStyle && state.hairStyle === h}"><span class="vcard-media">${thumbHtml('hairStyle', h)}</span><span class="vcard-footer">${esc(h)}</span></button>`).join('') + customCardHtml('hairStyle', Boolean(customHairVal));
+    const hairColorCards = hairColors.map((c) => `<button type="button" class="vcard" data-toggle-key="hairColor" data-val="${esc(c)}" aria-pressed="${state.hairColor === c}"><span class="vcard-media">${thumbHtml('hairColor', c)}</span><span class="vcard-footer">${esc(c)}</span></button>`).join('');
+    const outfitCards = outfits.map((o) => `<button type="button" class="vcard" data-toggle-key="outfit" data-val="${esc(o)}" aria-pressed="${!customOpen.outfit && state.outfit === o}"><span class="vcard-media">${thumbHtml('outfit', o)}</span><span class="vcard-footer">${esc(o)}</span></button>`).join('') + customCardHtml('outfit', Boolean(customOutfitVal));
+    const eyeCards = eyeColors.map((ec) => `<button type="button" class="vcard" data-toggle-key="eyeColor" data-val="${esc(ec)}" aria-pressed="${!customOpen.eyeColor && state.eyeColor === ec}"><span class="vcard-media compact">${thumbHtml('eyeColor', ec)}</span><span class="vcard-footer">${esc(ec)}</span></button>`).join('') + customCardHtml('eyeColor', Boolean(customEyeVal));
+    const angleCards = angles.map((a) => `<button type="button" class="vcard" data-key="portraitAngle" data-val="${esc(a)}" aria-pressed="${state.portraitAngle === a}"><span class="vcard-media">${thumbHtml('portraitAngle', a)}</span><span class="vcard-footer">${esc(a)}</span></button>`).join('');
 
     return `
       <div class="section">
@@ -450,8 +395,8 @@
     const intensities = FIELD_MAP.emotionIntensity.options;
     const hasCustomEmo = state.emoNote.trim().length > 0;
 
-    const emoCards = emotions.map((name) => `<button type="button" class="vcard" data-key="emotion" data-val="${esc(name)}" aria-pressed="${!hasCustomEmo && state.emotion === name}"><span class="vcard-media">${EMO_SVGS[name] || ''}</span><span class="vcard-footer">${esc(name)}</span></button>`).join('');
-    const gazeCards = gazes.map((g) => `<button type="button" class="vcard" data-key="gaze" data-val="${esc(g)}" aria-pressed="${state.gaze === g}"><span class="vcard-media compact">${gazeSvg(g)}</span><span class="vcard-footer">${esc(g)}</span></button>`).join('');
+    const emoCards = emotions.map((name) => `<button type="button" class="vcard" data-key="emotion" data-val="${esc(name)}" aria-pressed="${!hasCustomEmo && state.emotion === name}"><span class="vcard-media">${thumbHtml('emotion', name)}</span><span class="vcard-footer">${esc(name)}</span></button>`).join('');
+    const gazeCards = gazes.map((g) => `<button type="button" class="vcard" data-key="gaze" data-val="${esc(g)}" aria-pressed="${state.gaze === g}"><span class="vcard-media compact">${thumbHtml('gaze', g)}</span><span class="vcard-footer">${esc(g)}</span></button>`).join('');
 
     return `
       <div class="section ${hasCustomEmo ? 'dimmed' : ''}">

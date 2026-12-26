@@ -5,12 +5,6 @@
   --surface: #ffffff;
   --surface-subtle: #efeee8;
   --stage: #ecebe6;
-  --art-ink: #272925;
-  --art-mid: #53564e;
-  --art-soft: #d2cfc6;
-  --art-face: #fbfaf7;
-  --art-stroke: #c9c7be;
-  --art-skin-bg: #ead9cb;
   --ink: #161715;
   --ink-2: #52554c;
   --ink-3: #767a6f;
@@ -37,12 +31,6 @@
   --surface: #16181c;
   --surface-subtle: #202329;
   --stage: #22252b;
-  --art-ink: #e4e6eb;
-  --art-mid: #9aa1ae;
-  --art-soft: #3a3f4a;
-  --art-face: #2c3038;
-  --art-stroke: #464c59;
-  --art-skin-bg: #362e29;
   --ink: #f3f4f6;
   --ink-2: #a4abb6;
   --ink-3: #808794;
@@ -452,13 +440,16 @@ input:focus-visible, textarea:focus-visible {
   transition: background 200ms var(--ease);
 }
 .vcard-media.compact { height: 74px; }
-.vcard-media svg {
+.vcard-media svg,
+.vcard-media img {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: cover;
   transition: transform 220ms var(--ease);
 }
-.vcard:hover .vcard-media svg { transform: scale(1.03); }
+.vcard:hover .vcard-media svg,
+.vcard:hover .vcard-media img { transform: scale(1.04); }
 .vcard-footer {
   padding: 8px 6px;
   background: var(--surface);
