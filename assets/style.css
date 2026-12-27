@@ -331,21 +331,22 @@ input:focus-visible, textarea:focus-visible {
 .carousel::after {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 30px;
+  top: -4px;
+  bottom: -6px;
+  width: 36px;
   pointer-events: none;
   z-index: 4;
   opacity: 0;
   transition: opacity 180ms var(--ease);
 }
+/* Match .card-strip negative horizontal margin (-2px) and reach solid backdrop at edge to prevent any 2px unmasked seam */
 .carousel::before {
-  left: 0;
-  background: linear-gradient(to right, rgba(var(--fade-rgb), 0.92) 0%, rgba(var(--fade-rgb), 0) 100%);
+  left: -2px;
+  background: linear-gradient(to right, rgba(var(--fade-rgb), 1) 0%, rgba(var(--fade-rgb), 0.92) 22%, rgba(var(--fade-rgb), 0) 100%);
 }
 .carousel::after {
-  right: 0;
-  background: linear-gradient(to left, rgba(var(--fade-rgb), 0.92) 0%, rgba(var(--fade-rgb), 0) 100%);
+  right: -2px;
+  background: linear-gradient(to left, rgba(var(--fade-rgb), 1) 0%, rgba(var(--fade-rgb), 0.92) 22%, rgba(var(--fade-rgb), 0) 100%);
 }
 .carousel.can-left::before { opacity: 1; }
 .carousel.can-right::after { opacity: 1; }
