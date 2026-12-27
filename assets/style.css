@@ -394,10 +394,21 @@ input:focus-visible, textarea:focus-visible {
   -ms-overflow-style: none;
 }
 .card-strip::-webkit-scrollbar { display: none; }
+.carousel.can-left .card-strip,
+.carousel.can-right .card-strip {
+  cursor: grab;
+}
 .card-strip.is-dragging {
+  scroll-snap-type: none;
   scroll-behavior: auto;
   cursor: grabbing;
   user-select: none;
+}
+.card-strip.is-dragging .vcard,
+.card-strip.is-dragging .vcard-custom {
+  cursor: grabbing;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ── Edge-to-Edge Visual Cards (Unified 98px Width, Zero Bleed Corner Seams) ── */
@@ -446,6 +457,9 @@ input:focus-visible, textarea:focus-visible {
   height: 100%;
   display: block;
   object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
   transition: transform 220ms var(--ease);
 }
 .vcard:hover .vcard-media svg,

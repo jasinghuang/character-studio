@@ -95,7 +95,7 @@
 
   function thumbHtml(key, val, eager = false) {
     const src = PHOTO_THUMBS[key + '|' + val];
-    return src ? `<img src="${src}?${THUMB_VER}" alt="" ${eager ? '' : 'loading="lazy" '}decoding="async">` : '';
+    return src ? `<img src="${src}?${THUMB_VER}" alt="" draggable="false" ${eager ? '' : 'loading="lazy" '}decoding="async">` : '';
   }
 
   const FIELD_MAP = Object.create(null);
@@ -516,32 +516,48 @@
 
   /* Mouse drag-to-scroll on horizontal carousels */
   let dragState = null;
+  let suppressClick = false;
+  $('paneBody').addEventListener('dragstart', (e) => {
+    if (e.target.closest('.card-strip')) e.preventDefault();
+  });
   $('paneBody').addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('.carousel-arrow')) return;
     const strip = e.target.closest('.card-strip');
-    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+    if (!strip || strip.scrollWidth <= strip.clientWidth + 1) return;
     dragState = { strip, startX: e.clientX, startScroll: strip.scrollLeft, moved: false };
   });
   window.addEventListener('pointermove', (e) => {
     if (!dragState) return;
     const dx = e.clientX - dragState.startX;
-    if (!dragState.moved && Math.abs(dx) > 6) {
+    if (!dragState.moved && Math.abs(dx) > 5) {
       dragState.moved = true;
       dragState.strip.classList.add('is-dragging');
     }
-    if (dragState.moved) dragState.strip.scrollLeft = dragState.startScroll - dx;
+    if (dragState.moved) {
+      e.preventDefault();
+      dragState.strip.scrollLeft = dragState.startScroll - dx;
+    }
   });
-  window.addEventListener('pointerup', () => {
+  function endDrag() {
     if (!dragState) return;
     const wasMoved = dragState.moved;
     dragState.strip.classList.remove('is-dragging');
     dragState = null;
     if (wasMoved) {
-      const swallow = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
-      $('paneBody').addEventListener('click', swallow, { capture: true, once: true });
-      setTimeout(() => $('paneBody').removeEventListener('click', swallow, { capture: true }), 0);
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
     }
-  });
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('blur', endDrag);
+  $('paneBody').addEventListener('click', (e) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    e.stopPropagation();
+    e.preventDefault();
+  }, { capture: true });
 
   $('paneBody').addEventListener('input', (e) => {
     const ck = e.target.dataset.customInput;
