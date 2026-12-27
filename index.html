@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="atelier">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="组装角色设定，实时生成并复制 16:9 三视图角色卡生图提示词。">
   <title>Character Studio · 角色卡提示词</title>
@@ -16,11 +16,11 @@
       document.documentElement.setAttribute('data-theme', theme === 'darkroom' ? 'darkroom' : 'atelier');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=12">
+  <link rel="stylesheet" href="assets/style.css?v=13">
   <script src="assets/prompt-engine.js?v=2" defer></script>
   <script src="assets/character-prompt.js?v=9" defer></script>
   <script src="assets/schema.js?v=7" defer></script>
-  <script src="assets/app.js?v=17" defer></script>
+  <script src="assets/app.js?v=18" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -30,17 +30,17 @@
     </a>
     <div class="topbar-actions">
       <div class="theme-seg" role="group" aria-label="界面皮肤">
-        <button type="button" class="theme-btn" data-theme-mode="auto" aria-pressed="true">
+        <button type="button" class="theme-btn" data-theme-mode="auto" aria-pressed="true" aria-label="跟随系统皮肤">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18V3z" fill="currentColor"/></svg>
-          跟随系统
+          <span class="theme-label">跟随系统</span>
         </button>
-        <button type="button" class="theme-btn" data-theme-mode="atelier" aria-pressed="false">
+        <button type="button" class="theme-btn" data-theme-mode="atelier" aria-pressed="false" aria-label="浅灰皮肤">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          浅灰
+          <span class="theme-label">浅灰</span>
         </button>
-        <button type="button" class="theme-btn" data-theme-mode="darkroom" aria-pressed="false">
+        <button type="button" class="theme-btn" data-theme-mode="darkroom" aria-pressed="false" aria-label="暗房皮肤">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-          暗房
+          <span class="theme-label">暗房</span>
         </button>
       </div>
       <button type="button" class="reset-all-btn" id="resetAll">恢复默认</button>
@@ -57,7 +57,12 @@
       <div class="pane-body" id="paneBody"></div>
     </section>
 
-    <aside class="output-pane" aria-label="提示词工作区">
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+    <aside class="output-pane" id="outputPane" aria-label="提示词工作区">
+      <div class="sheet-handle-bar">
+        <span class="sheet-title">提示词工作区</span>
+        <button type="button" class="sheet-close-btn" id="closeSheetBtn" aria-label="收起提示词面板">×</button>
+      </div>
       <div class="sheet-bar">
         <button type="button" class="sheet-thumb" id="openExample" aria-label="放大查看三视图示例">
           <img src="assets/character-example.jpg?v=2" alt="16:9 三视图角色卡示例">
@@ -87,6 +92,19 @@
       </div>
     </aside>
   </main>
+
+  <div class="mobile-dock" id="mobileDock">
+    <button type="button" class="dock-preview-btn" id="mobilePreviewBtn" aria-expanded="false" aria-controls="outputPane">
+      <span class="dock-meta" id="dockMeta">默认基准</span>
+      <span class="dock-action">查看提示词
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+    <button type="button" class="copy-btn dock-copy-btn" id="mobileCopyBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" id="mobileCopyIcon"><rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1" stroke="currentColor" stroke-width="1.9"/></svg>
+      <span id="mobileCopyLabel">复制提示词</span>
+    </button>
+  </div>
 
   <dialog id="exampleDlg" aria-label="三视图示例大图">
     <button type="button" class="dlg-close" id="closeExample" aria-label="关闭示例">×</button>

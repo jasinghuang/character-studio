@@ -229,6 +229,12 @@
       if ((k === 'skinState' || k === 'skinDetail') && !isPhoto()) return false;
       return state[k] !== defaults[k] && String(state[k]).trim() !== '';
     });
+    const dockMeta = $('dockMeta');
+    if (dockMeta) {
+      dockMeta.textContent = manualEdit
+        ? '提示词已手动微调'
+        : keys.length ? `已调整 ${keys.length} 项设定` : '默认基准 · 逼真真人';
+    }
     if (!keys.length) {
       $('summaryBar').innerHTML = '<span class="summary-idle">默认基准 · 逼真真人 / 平静 / 自然</span>';
       return;
@@ -461,6 +467,7 @@
     if (!btn || btn.dataset.tab === activeTab) return;
     activeTab = btn.dataset.tab;
     render(true);
+    if (window.innerWidth <= 1100 && window.scrollY > 10) window.scrollTo({ top: 0, behavior: 'instant' });
   });
 
   $('paneBody').addEventListener('click', (e) => {
@@ -603,6 +610,7 @@
     manualEdit = true;
     $('resyncBtn').hidden = false;
     $('charCount').textContent = $('promptOut').value.length.toLocaleString('zh-CN') + ' 字符';
+    renderSummary();
     saveDraft();
   });
 
@@ -612,7 +620,11 @@
     showToast('已恢复实时同步');
   });
 
-  $('copyBtn').addEventListener('click', async () => {
+  const COPY_ICON_IDLE = '<rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1" stroke="currentColor" stroke-width="1.9"/>';
+  const COPY_ICON_DONE = '<path d="M4.5 12.5L9.5 17.5L19.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  let copyResetTimer = null;
+
+  async function copyPrompt() {
     const val = $('promptOut').value;
     if (!val.trim()) return;
     let copied = false;
@@ -620,21 +632,52 @@
       await navigator.clipboard.writeText(val);
       copied = true;
     } catch {
+      const pane = $('outputPane');
+      const wasHidden = window.innerWidth <= 1100 && !pane.classList.contains('is-open');
+      if (wasHidden) setSheetOpen(true);
       $('promptOut').focus();
       $('promptOut').select();
       try { copied = document.execCommand('copy'); } catch { copied = false; }
     }
     if (!copied) {
-      showToast('已选中提示词，请按 ⌘C 或 Ctrl+C 复制');
+      showToast('已选中提示词，请手动复制');
       return;
     }
-    $('copyLabel').textContent = '已复制';
-    $('copyIcon').innerHTML = '<path d="M4.5 12.5L9.5 17.5L19.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
-    showToast('已复制 · 记得在生图网站附上人物参考照片');
-    setTimeout(() => {
-      $('copyLabel').textContent = '复制提示词';
-      $('copyIcon').innerHTML = '<rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1" stroke="currentColor" stroke-width="1.9"/>';
+    for (const [labelId, iconId] of [['copyLabel', 'copyIcon'], ['mobileCopyLabel', 'mobileCopyIcon']]) {
+      if ($(labelId)) $(labelId).textContent = '已复制';
+      if ($(iconId)) $(iconId).innerHTML = COPY_ICON_DONE;
+    }
+    showToast('已复制 · 记得附上人物参考照片');
+    clearTimeout(copyResetTimer);
+    copyResetTimer = setTimeout(() => {
+      for (const [labelId, iconId] of [['copyLabel', 'copyIcon'], ['mobileCopyLabel', 'mobileCopyIcon']]) {
+        if ($(labelId)) $(labelId).textContent = '复制提示词';
+        if ($(iconId)) $(iconId).innerHTML = COPY_ICON_IDLE;
+      }
     }, 1800);
+  }
+
+  $('copyBtn').addEventListener('click', copyPrompt);
+  $('mobileCopyBtn').addEventListener('click', copyPrompt);
+
+  function setSheetOpen(open) {
+    const pane = $('outputPane');
+    const backdrop = $('sheetBackdrop');
+    const trigger = $('mobilePreviewBtn');
+    if (!pane || !backdrop || !trigger) return;
+    pane.classList.toggle('is-open', open);
+    backdrop.hidden = !open;
+    document.body.classList.toggle('sheet-lock', open);
+    trigger.setAttribute('aria-expanded', String(open));
+  }
+
+  $('mobilePreviewBtn').addEventListener('click', () => {
+    setSheetOpen(!$('outputPane').classList.contains('is-open'));
+  });
+  $('closeSheetBtn').addEventListener('click', () => setSheetOpen(false));
+  $('sheetBackdrop').addEventListener('click', () => setSheetOpen(false));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && $('outputPane').classList.contains('is-open')) setSheetOpen(false);
   });
 
   $('resetAll').addEventListener('click', () => {
@@ -668,7 +711,10 @@
     if (e.target === $('exampleDlg')) $('exampleDlg').close();
   });
 
-  window.addEventListener('resize', () => document.querySelectorAll('.carousel').forEach(updateCarouselEdges));
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.carousel').forEach(updateCarouselEdges);
+    if (window.innerWidth > 1100 && $('outputPane').classList.contains('is-open')) setSheetOpen(false);
+  });
 
   loadDraft();
   applyTheme();
