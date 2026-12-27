@@ -4,7 +4,7 @@
   const { sections, defaults } = window.CharacterSchema;
   const DRAFT_KEY = 'character-studio.draft.v1';
   const THEME_KEY = 'character-studio.theme.v1';
-  const THUMB_VER = 'v=8';
+  const THUMB_VER = 'v=9';
 
   const PREV_SVG = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const NEXT_SVG = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
