@@ -67,7 +67,10 @@ body {
 }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-button, a, input, textarea { touch-action: manipulation; }
+button, a, input, textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
 
 /* Single keyboard focus ring on buttons/links; inputs render their own unified border + glow */
 button:focus-visible, a:focus-visible {

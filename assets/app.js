@@ -194,8 +194,15 @@
     return `<button type="button" class="vcard-custom" data-open-custom="${key}" aria-pressed="${active}">${PLUS_SVG}<span>${hasVal ? '已自定义' : '自定义'}</span></button>`;
   }
 
-  function customDrawerHtml(key, label, placeholder, val) {
-    return `<div class="custom-drawer"><input type="text" class="text-input" data-custom-input="${key}" aria-label="自定义${esc(label)}" placeholder="${esc(placeholder)}" maxlength="3000" value="${esc(val)}"><button type="button" class="clear-input-btn" data-clear-custom="${key}" aria-label="清空自定义${esc(label)}" ${val ? '' : 'hidden'}>×</button></div>`;
+  function customDrawerHtml(key, label, placeholder, val, open) {
+    return `<div class="custom-drawer" data-custom-drawer="${key}" ${open ? '' : 'hidden'}><input type="text" class="text-input" data-custom-input="${key}" aria-label="自定义${esc(label)}" placeholder="${esc(placeholder)}" maxlength="3000" value="${esc(val)}"><button type="button" class="clear-input-btn" data-clear-custom="${key}" aria-label="清空自定义${esc(label)}" ${val ? '' : 'hidden'}>×</button></div>`;
+  }
+
+  function getCustomVal(key) {
+    const opts = FIELD_MAP[key]?.options || [];
+    const val = state[key];
+    if (!val || opts.includes(val) || val === defaults[key]) return '';
+    return val;
   }
 
   function updateCarouselEdges(carousel) {
@@ -204,15 +211,6 @@
     const max = strip.scrollWidth - strip.clientWidth;
     carousel.classList.toggle('can-left', strip.scrollLeft > 4);
     carousel.classList.toggle('can-right', max > 4 && strip.scrollLeft < max - 4);
-  }
-
-  function syncAllCarousels() {
-    document.querySelectorAll('.carousel').forEach((carousel) => {
-      const strip = carousel.querySelector('.card-strip');
-      if (!strip) return;
-      updateCarouselEdges(carousel);
-      strip.addEventListener('scroll', () => updateCarouselEdges(carousel), { passive: true });
-    });
   }
 
   function renderTabDots() {
@@ -270,17 +268,19 @@
     const skinTones = FIELD_MAP.skinTone.options;
     const skinStates = FIELD_MAP.skinState.options;
     const skinDetails = FIELD_MAP.skinDetail.options;
-    const customStyleVal = styles.includes(state.photoStyle) ? '' : state.photoStyle;
+    const customStyleVal = getCustomVal('photoStyle');
 
     const styleCards = styles.map((s) => `<button type="button" class="vcard" data-key="photoStyle" data-val="${esc(s)}" aria-pressed="${!customOpen.photoStyle && state.photoStyle === s}"><span class="vcard-media">${thumbHtml('photoStyle', s, true)}</span><span class="vcard-footer">${esc(s)}</span></button>`).join('') + customCardHtml('photoStyle', Boolean(customStyleVal));
     const bodyCards = bodies.map((b) => `<button type="button" class="vcard" data-toggle-key="bodyType" data-val="${esc(b)}" aria-pressed="${state.bodyType === b}"><span class="vcard-media">${thumbHtml('bodyType', b, true)}</span><span class="vcard-footer">${esc(b)}</span></button>`).join('');
     const toneCards = skinTones.map((t) => `<button type="button" class="vcard" data-toggle-key="skinTone" data-val="${esc(t)}" aria-pressed="${state.skinTone === t}"><span class="vcard-media compact">${thumbHtml('skinTone', t)}</span><span class="vcard-footer">${esc(t)}</span></button>`).join('');
+    const stateCards = skinStates.map((st) => `<button type="button" class="vcard" data-key="skinState" data-val="${esc(st)}" aria-pressed="${state.skinState === st}"><span class="vcard-media compact">${thumbHtml('skinState', st)}</span><span class="vcard-footer">${esc(st)}</span></button>`).join('');
+    const photoHidden = isPhoto() ? '' : 'hidden';
 
-    let html = `
+    return `
       <div class="section">
         <div class="section-head"><span class="section-title">视觉风格</span></div>
         ${carouselHtml('c-style', '视觉风格', styleCards)}
-        ${customOpen.photoStyle ? customDrawerHtml('photoStyle', '视觉风格', FIELD_MAP.photoStyle.customPlaceholder, customStyleVal) : ''}
+        ${customDrawerHtml('photoStyle', '视觉风格', FIELD_MAP.photoStyle.customPlaceholder, customStyleVal, Boolean(customOpen.photoStyle))}
       </div>
 
       <div class="section">
@@ -308,25 +308,19 @@
         </div>
         ${carouselHtml('c-tone', '肤色', toneCards)}
       </div>
+
+      <div class="section" data-photo-only ${photoHidden}>
+        <div class="section-head"><span class="section-title">皮肤状态</span></div>
+        ${carouselHtml('c-skinstate', '皮肤状态', stateCards)}
+      </div>
+
+      <div class="section" data-photo-only ${photoHidden}>
+        <div class="section-head"><span class="section-title">肤质细节</span></div>
+        <div class="segmented" role="group" aria-label="肤质细节">
+          ${skinDetails.map((d) => `<button type="button" class="seg-btn" data-key="skinDetail" data-val="${esc(d)}" aria-pressed="${state.skinDetail === d}">${esc(d)}</button>`).join('')}
+        </div>
+      </div>
     `;
-
-    if (isPhoto()) {
-      const stateCards = skinStates.map((st) => `<button type="button" class="vcard" data-key="skinState" data-val="${esc(st)}" aria-pressed="${state.skinState === st}"><span class="vcard-media compact">${thumbHtml('skinState', st)}</span><span class="vcard-footer">${esc(st)}</span></button>`).join('');
-      html += `
-        <div class="section">
-          <div class="section-head"><span class="section-title">皮肤状态</span></div>
-          ${carouselHtml('c-skinstate', '皮肤状态', stateCards)}
-        </div>
-
-        <div class="section">
-          <div class="section-head"><span class="section-title">肤质细节</span></div>
-          <div class="segmented" role="group" aria-label="肤质细节">
-            ${skinDetails.map((d) => `<button type="button" class="seg-btn" data-key="skinDetail" data-val="${esc(d)}" aria-pressed="${state.skinDetail === d}">${esc(d)}</button>`).join('')}
-          </div>
-        </div>
-      `;
-    }
-    return html;
   }
 
   function renderOutfit() {
@@ -336,9 +330,9 @@
     const eyeColors = FIELD_MAP.eyeColor.options;
     const angles = FIELD_MAP.portraitAngle.options;
 
-    const customHairVal = hairs.includes(state.hairStyle) || state.hairStyle === defaults.hairStyle ? '' : state.hairStyle;
-    const customOutfitVal = outfits.includes(state.outfit) || state.outfit === defaults.outfit ? '' : state.outfit;
-    const customEyeVal = eyeColors.includes(state.eyeColor) ? '' : state.eyeColor;
+    const customHairVal = getCustomVal('hairStyle');
+    const customOutfitVal = getCustomVal('outfit');
+    const customEyeVal = getCustomVal('eyeColor');
 
     const hairCards = hairs.map((h) => `<button type="button" class="vcard" data-toggle-key="hairStyle" data-val="${esc(h)}" aria-pressed="${!customOpen.hairStyle && state.hairStyle === h}"><span class="vcard-media">${thumbHtml('hairStyle', h)}</span><span class="vcard-footer">${esc(h)}</span></button>`).join('') + customCardHtml('hairStyle', Boolean(customHairVal));
     const hairColorCards = hairColors.map((c) => `<button type="button" class="vcard" data-toggle-key="hairColor" data-val="${esc(c)}" aria-pressed="${state.hairColor === c}"><span class="vcard-media">${thumbHtml('hairColor', c)}</span><span class="vcard-footer">${esc(c)}</span></button>`).join('');
@@ -353,7 +347,7 @@
           ${refButton('hairStyle', state.hairStyle === defaults.hairStyle)}
         </div>
         ${carouselHtml('c-hair', '发型', hairCards)}
-        ${customOpen.hairStyle ? customDrawerHtml('hairStyle', '发型', FIELD_MAP.hairStyle.customPlaceholder, customHairVal) : ''}
+        ${customDrawerHtml('hairStyle', '发型', FIELD_MAP.hairStyle.customPlaceholder, customHairVal, Boolean(customOpen.hairStyle))}
       </div>
 
       <div class="section">
@@ -370,7 +364,7 @@
           ${refButton('outfit', state.outfit === defaults.outfit)}
         </div>
         ${carouselHtml('c-outfit', '外衣', outfitCards)}
-        ${customOpen.outfit ? customDrawerHtml('outfit', '外衣', FIELD_MAP.outfit.customPlaceholder, customOutfitVal) : ''}
+        ${customDrawerHtml('outfit', '外衣', FIELD_MAP.outfit.customPlaceholder, customOutfitVal, Boolean(customOpen.outfit))}
       </div>
 
       <div class="section">
@@ -379,7 +373,7 @@
           ${refButton('eyeColor', state.eyeColor.trim() === '')}
         </div>
         ${carouselHtml('c-eye', '眼睛颜色', eyeCards)}
-        ${customOpen.eyeColor ? customDrawerHtml('eyeColor', '眼睛颜色', FIELD_MAP.eyeColor.customPlaceholder, customEyeVal) : ''}
+        ${customDrawerHtml('eyeColor', '眼睛颜色', FIELD_MAP.eyeColor.customPlaceholder, customEyeVal, Boolean(customOpen.eyeColor))}
       </div>
 
       <div class="section two-col">
@@ -405,17 +399,17 @@
     const gazeCards = gazes.map((g) => `<button type="button" class="vcard" data-key="gaze" data-val="${esc(g)}" aria-pressed="${state.gaze === g}"><span class="vcard-media compact">${thumbHtml('gaze', g)}</span><span class="vcard-footer">${esc(g)}</span></button>`).join('');
 
     return `
-      <div class="section ${hasCustomEmo ? 'dimmed' : ''}">
+      <div class="section ${hasCustomEmo ? 'dimmed' : ''}" data-emo-preset>
         <div class="section-head"><span class="section-title">面部情绪</span></div>
         ${carouselHtml('c-emo', '面部情绪', emoCards)}
       </div>
 
-      <div class="section ${hasCustomEmo ? 'dimmed' : ''}">
+      <div class="section ${hasCustomEmo ? 'dimmed' : ''}" data-emo-preset>
         <div class="section-head"><span class="section-title">视线</span></div>
         ${carouselHtml('c-gaze', '视线', gazeCards)}
       </div>
 
-      <div class="section ${hasCustomEmo ? 'dimmed' : ''}">
+      <div class="section ${hasCustomEmo ? 'dimmed' : ''}" data-emo-preset>
         <div class="section-head"><span class="section-title">表情强度</span></div>
         <div class="segmented" role="group" aria-label="表情强度">
           ${intensities.map((v) => `<button type="button" class="seg-btn" data-key="emotionIntensity" data-val="${esc(v)}" aria-pressed="${state.emotionIntensity === v}">${esc(v)}</button>`).join('')}
@@ -429,28 +423,104 @@
     `;
   }
 
-  function render(animate = false) {
-    const savedScroll = {};
-    $('paneBody').querySelectorAll('.card-strip[id]').forEach((el) => {
-      if (el.scrollLeft > 0) savedScroll[el.id] = el.scrollLeft;
+  /* Mount each tab panel once and update states in place so option thumbnails never tear down or flash on mobile */
+  const mountedPanels = Object.create(null);
+
+  function ensurePanel(tab) {
+    if (mountedPanels[tab]) return mountedPanels[tab];
+    const panel = document.createElement('div');
+    panel.className = 'tab-panel';
+    panel.dataset.panel = tab;
+    panel.innerHTML =
+      tab === 'basics' ? renderBasics() :
+      tab === 'outfit' ? renderOutfit() :
+      renderEmotion();
+    $('paneBody').appendChild(panel);
+    panel.querySelectorAll('.carousel').forEach((carousel) => {
+      const strip = carousel.querySelector('.card-strip');
+      if (!strip) return;
+      strip.addEventListener('scroll', () => updateCarouselEdges(carousel), { passive: true });
     });
+    mountedPanels[tab] = panel;
+    return panel;
+  }
+
+  function syncPanelsInPlace() {
+    const pane = $('paneBody');
+    const photo = isPhoto();
+    const hasCustomEmo = state.emoNote.trim().length > 0;
+
+    pane.querySelectorAll('[data-key], [data-toggle-key]').forEach((btn) => {
+      const k = btn.dataset.key || btn.dataset.toggleKey;
+      const val = btn.dataset.val;
+      const pressed = k === 'emotion'
+        ? !hasCustomEmo && state.emotion === val
+        : !customOpen[k] && state[k] === val;
+      btn.setAttribute('aria-pressed', String(pressed));
+    });
+
+    pane.querySelectorAll('[data-ref-default]').forEach((btn) => {
+      const k = btn.dataset.refDefault;
+      const isDef = k === 'eyeColor' ? state.eyeColor.trim() === '' : state[k] === defaults[k];
+      btn.setAttribute('aria-pressed', String(isDef));
+    });
+
+    pane.querySelectorAll('[data-open-custom]').forEach((btn) => {
+      const k = btn.dataset.openCustom;
+      const customVal = getCustomVal(k);
+      btn.setAttribute('aria-pressed', String(Boolean(customOpen[k] || customVal)));
+      const label = btn.querySelector('span');
+      if (label) label.textContent = customVal ? '已自定义' : '自定义';
+    });
+
+    pane.querySelectorAll('[data-custom-drawer]').forEach((drawer) => {
+      const k = drawer.dataset.customDrawer;
+      drawer.hidden = !customOpen[k];
+      const input = drawer.querySelector('[data-custom-input]');
+      const customVal = getCustomVal(k);
+      if (input && document.activeElement !== input && input.value !== customVal) {
+        input.value = customVal;
+      }
+      const clr = drawer.querySelector('[data-clear-custom]');
+      if (clr && input) clr.hidden = !input.value;
+    });
+
+    pane.querySelectorAll('[data-photo-only]').forEach((sec) => {
+      const wasHidden = sec.hidden;
+      sec.hidden = !photo;
+      if (wasHidden && photo) {
+        sec.querySelectorAll('.carousel').forEach(updateCarouselEdges);
+      }
+    });
+
+    pane.querySelectorAll('[data-emo-preset]').forEach((sec) => {
+      sec.classList.toggle('dimmed', hasCustomEmo);
+    });
+
+    pane.querySelectorAll('[data-text]').forEach((el) => {
+      const k = el.dataset.text;
+      if (document.activeElement !== el && el.value !== state[k]) {
+        el.value = state[k];
+      }
+    });
+  }
+
+  function render(animate = false) {
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.setAttribute('aria-selected', String(btn.dataset.tab === activeTab));
     });
-    const content =
-      activeTab === 'basics' ? renderBasics() :
-      activeTab === 'outfit' ? renderOutfit() :
-      renderEmotion();
-    $('paneBody').innerHTML = animate ? `<div class="pane-anim">${content}</div>` : content;
-    for (const [id, left] of Object.entries(savedScroll)) {
-      const el = $(id);
-      if (el) {
-        el.style.scrollBehavior = 'auto';
-        el.scrollLeft = left;
-        el.style.scrollBehavior = '';
+    const activePanel = ensurePanel(activeTab);
+    for (const [tab, panel] of Object.entries(mountedPanels)) {
+      const show = tab === activeTab;
+      panel.hidden = !show;
+      panel.classList.remove('pane-anim');
+      if (show && animate) {
+        void panel.offsetWidth;
+        panel.classList.add('pane-anim');
       }
     }
-    syncAllCarousels();
+    syncPanelsInPlace();
+    activePanel.querySelectorAll('.carousel').forEach(updateCarouselEdges);
     updatePrompt();
   }
 
@@ -571,28 +641,14 @@
     if (ck) {
       const val = e.target.value.trim();
       state[ck] = val ? e.target.value : defaults[ck];
-      const sec = e.target.closest('.section');
-      const refBtn = sec?.querySelector('[data-ref-default]');
-      if (refBtn) refBtn.setAttribute('aria-pressed', String(state[ck] === defaults[ck]));
-      const clr = sec?.querySelector(`[data-clear-custom="${ck}"]`);
-      if (clr) clr.hidden = !e.target.value;
-      const customBtn = sec?.querySelector(`[data-open-custom="${ck}"] span`);
-      if (customBtn) customBtn.textContent = val ? '已自定义' : '自定义';
+      syncPanelsInPlace();
       updatePrompt();
       return;
     }
     const tk = e.target.dataset.text;
     if (tk) {
-      const prevEmpty = tk === 'emoNote' ? state.emoNote.trim() === '' : false;
       state[tk] = e.target.value;
-      if (tk === 'emoNote' && prevEmpty !== (state.emoNote.trim() === '')) {
-        const pos = e.target.selectionStart;
-        render();
-        const el = $('in-emoNote');
-        el.focus();
-        el.setSelectionRange(pos, pos);
-        return;
-      }
+      syncPanelsInPlace();
       updatePrompt();
     }
   });
